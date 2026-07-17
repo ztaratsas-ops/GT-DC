@@ -5,17 +5,19 @@ import { useActivityState } from "../lib/activityState";
 import { Chip } from "../components/Chip";
 import { DetailSheet } from "../components/DetailSheet";
 
-type ListFilter = "all" | "free" | "notYet" | "done";
+type ListFilter = "all" | "free" | "notYet" | "done" | "favorites" | "priority";
 
 const FILTERS: { value: ListFilter; label: string }[] = [
   { value: "all", label: "All" },
   { value: "free", label: "Free" },
   { value: "notYet", label: "Not yet" },
   { value: "done", label: "Done" },
+  { value: "favorites", label: "★ Favs" },
+  { value: "priority", label: "⚑ Priority" },
 ];
 
 export function ListScreen() {
-  const { isDone, isSaved, toggleDone } = useActivityState();
+  const { isDone, isFavorite, isPriority, toggleDone } = useActivityState();
   const [filter, setFilter] = useState<ListFilter>("all");
   const [selected, setSelected] = useState<Activity | null>(null);
 
@@ -30,10 +32,14 @@ export function ListScreen() {
         return activities.filter((a) => !isDone(a));
       case "done":
         return activities.filter(isDone);
+      case "favorites":
+        return activities.filter(isFavorite);
+      case "priority":
+        return activities.filter(isPriority);
       case "all":
         return activities;
     }
-  }, [filter, isDone]);
+  }, [filter, isDone, isFavorite, isPriority]);
 
   const groups = categories
     .map((c) => ({ category: c, items: visible.filter((a) => a.category === c) }))
@@ -72,7 +78,7 @@ export function ListScreen() {
         </div>
       </div>
 
-      <div className="mb-4 flex gap-1.5">
+      <div className="mb-4 flex flex-wrap gap-1.5">
         {FILTERS.map((f) => (
           <Chip
             key={f.value}
@@ -86,12 +92,22 @@ export function ListScreen() {
       {groups.length === 0 && (
         <div className="border border-edge bg-panel px-4 py-8 text-center">
           <p className="led font-display text-2xl font-semibold uppercase tracking-wide">
-            {filter === "done" ? "Nothing checked off yet" : "Nothing here"}
+            {filter === "done"
+              ? "Nothing checked off yet"
+              : filter === "favorites"
+                ? "No favorites yet"
+                : filter === "priority"
+                  ? "Nothing flagged priority"
+                  : "Nothing here"}
           </p>
           <p className="mt-2 font-mono text-xs text-chalk-dim">
             {filter === "done"
               ? "Every departure you mark done lands on this board."
-              : "Try a different filter."}
+              : filter === "favorites"
+                ? "Tap ☆ Favorite on any activity's detail sheet."
+                : filter === "priority"
+                  ? "Flag ⚐ Priority on the things that have a deadline."
+                  : "Try a different filter."}
           </p>
         </div>
       )}
@@ -131,9 +147,14 @@ export function ListScreen() {
                         done ? "text-chalk-dim line-through" : "text-chalk"
                       }`}
                     >
-                      {isSaved(a) && (
-                        <span className="text-amber" aria-label="on your list">
+                      {isFavorite(a) && (
+                        <span className="text-amber" aria-label="favorite">
                           ★{" "}
+                        </span>
+                      )}
+                      {isPriority(a) && (
+                        <span className="text-alert" aria-label="priority">
+                          ⚑{" "}
                         </span>
                       )}
                       {a.name}

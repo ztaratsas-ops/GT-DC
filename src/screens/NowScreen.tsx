@@ -83,6 +83,10 @@ export function NowScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [matches, roll],
   );
+  const allSorted = useMemo(
+    () => [...matches].sort((a, b) => a.name.localeCompare(b.name)),
+    [matches],
+  );
 
   const suggestion = useMemo(
     () =>
@@ -202,11 +206,30 @@ export function NowScreen() {
       </div>
 
       {board.length > 0 ? (
-        <ul key={`${roll}-${board.map((a) => a.name).join()}`} className="board-flip">
-          {board.map((a) => (
-            <DepartureRow key={a.name} activity={a} onSelect={setSelected} />
-          ))}
-        </ul>
+        <>
+          <ul key={`${roll}-${board.map((a) => a.name).join()}`} className="board-flip">
+            {board.map((a) => (
+              <DepartureRow key={a.name} activity={a} onSelect={setSelected} />
+            ))}
+          </ul>
+          {matches.length > board.length && (
+            <section className="mt-5">
+              <h2 className="mb-1 border-b border-edge pb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-chalk-dim">
+                All departures · {matches.length}
+              </h2>
+              <ul>
+                {allSorted.map((a) => (
+                  <DepartureRow
+                    key={a.name}
+                    activity={a}
+                    onSelect={setSelected}
+                    compact
+                  />
+                ))}
+              </ul>
+            </section>
+          )}
+        </>
       ) : trips.length === 0 ? (
         <div className="border border-edge bg-panel px-4 py-8 text-center">
           <p className="led font-display text-2xl font-semibold uppercase tracking-wide">

@@ -4,8 +4,12 @@ A one-person life app for Zoe's DC fall (Aug 23 – Dec 4, 2026). Phase 1 —
 **Do Something**: the "what do I do right now" engine, the bucket list, and
 the neighborhood map, styled as a transit departures board.
 
-All content lives in `src/data/seed.json` (73 DC activities with
-hand-written notes). Content edits never require touching components.
+Content lives in the data layer: `src/data/seed.json` (the 73 original
+hand-written DC activities — untouched) plus `src/data/expansion.ts`
+(a curated pool of ~270 more real venues, parks, restaurants, and annual
+events in a compact row format). ~350 activities total. Content edits
+never require touching components. Annual events carry their real months
+and "check dates" notes since dates shift year to year.
 
 ## Run it
 
@@ -19,15 +23,17 @@ Open **http://localhost:5173** in your browser.
 ## What's in Phase 1
 
 - **Now** — four one-tap filters (who / time / temperature / budget) →
-  three matching activities as a departures board. Temperature auto-detects
-  from Open-Meteo (≥68 warm · 48–67 chilly · <48 cold) and is always
-  overridable. Shuffle re-rolls. Tap a departure for the detail sheet:
-  cost, how to get there from home, hours to budget, the hand-written note,
-  "Open in Maps," website, add to list. Day-trip / weekend-trip surface
-  the standing routes out of the city (Shenandoah, NYC, Charleston, Atlanta).
+  a shuffled trio spotlighted at the top, with the full matching list
+  below. Temperature auto-detects from Open-Meteo (≥68 warm · 48–67
+  chilly · <48 cold) and is always overridable. Tap a departure for the
+  detail sheet: cost, how to get there from home, hours to budget, the
+  note, "Open in Maps," website, favorite / priority / done toggles.
+  Day-trip / weekend-trip surface the standing routes out of the city
+  (Shenandoah, NYC, Charleston, Atlanta).
 - **List** — every activity as a bucket list grouped by category, checkable,
-  with a progress bar and all / free / not-yet / done filters. Persists in
-  `localStorage` behind a typed wrapper (`src/lib/storage.ts`).
+  with a progress bar and all / free / not-yet / done / ★ favorites /
+  ⚑ priority filters. Persists in `localStorage` behind a typed wrapper
+  (`src/lib/storage.ts`).
 - **Map** — neighborhoods pinned (not venues), sized by activity count,
   home turf in amber. Tap a pin to see what's there. "Open in Maps" uses a
   Google Maps search URL so directions start from wherever you are.

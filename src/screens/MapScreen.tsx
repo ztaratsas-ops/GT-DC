@@ -3,8 +3,8 @@ import { CircleMarker, MapContainer, Popup, TileLayer } from "react-leaflet";
 import type { Activity } from "../types";
 import {
   activities,
-  city,
   homeNeighborhood,
+  neighborhoodCoords,
   neighborhoodMapsUrl,
 } from "../lib/data";
 import { DetailSheet } from "../components/DetailSheet";
@@ -29,7 +29,7 @@ export function MapScreen() {
     return [...byNeighborhood.entries()]
       .map(([name, items]) => ({
         name,
-        coords: city.neighborhoods[name] ?? items[0].coords,
+        coords: neighborhoodCoords[name] ?? items[0].coords,
         items,
         isHome: name === homeNeighborhood,
       }))

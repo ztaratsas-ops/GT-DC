@@ -1,15 +1,30 @@
 import raw from "../data/seed.json";
 import type { Activity, Seed } from "../types";
+import {
+  EXPANSION_ACTIVITIES,
+  EXPANSION_NEIGHBORHOODS,
+} from "../data/expansion";
 
 export const seed = raw as unknown as Seed;
 
 export const activeCity = seed.meta.activeCity;
 export const city = seed.cities[activeCity];
 
-/** Everything in the active city — Phase 1 is DC only. */
-export const activities: Activity[] = seed.activities.filter(
-  (a) => a.city === activeCity,
-);
+/**
+ * The 73 hand-written seed activities plus the curated expansion pool.
+ * Seed stays the source of truth for its own entries — the expansion is
+ * strictly additive and lives in src/data/expansion.ts.
+ */
+export const activities: Activity[] = [
+  ...seed.activities,
+  ...EXPANSION_ACTIVITIES,
+].filter((a) => a.city === activeCity);
+
+/** Neighborhood pin coordinates: seed's list wins on conflicts. */
+export const neighborhoodCoords: Record<string, [number, number]> = {
+  ...EXPANSION_NEIGHBORHOODS,
+  ...city.neighborhoods,
+};
 
 /** Activities have no ids in the seed; names are unique and stable. */
 export const activityKey = (a: Activity) => a.name;
@@ -22,7 +37,7 @@ export const homeNeighborhood = (() => {
   if (!home) return null;
   let best: string | null = null;
   let bestD = Infinity;
-  for (const [name, [lat, lng]] of Object.entries(city.neighborhoods)) {
+  for (const [name, [lat, lng]] of Object.entries(neighborhoodCoords)) {
     const d = (lat - home[0]) ** 2 + (lng - home[1]) ** 2;
     if (d < bestD) {
       bestD = d;

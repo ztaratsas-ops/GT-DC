@@ -9,7 +9,8 @@ interface DetailSheetProps {
 }
 
 export function DetailSheet({ activity: a, onClose }: DetailSheetProps) {
-  const { isSaved, toggleSaved, isDone, toggleDone } = useActivityState();
+  const { isFavorite, toggleFavorite, isPriority, togglePriority, isDone, toggleDone } =
+    useActivityState();
   const sheetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -21,7 +22,8 @@ export function DetailSheet({ activity: a, onClose }: DetailSheetProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const saved = isSaved(a);
+  const favorite = isFavorite(a);
+  const flagged = isPriority(a);
   const done = isDone(a);
   const getThere =
     a.metroLine === "Walk" || a.metroLine === "None"
@@ -111,21 +113,33 @@ export function DetailSheet({ activity: a, onClose }: DetailSheetProps) {
           )}
           <button
             type="button"
-            aria-pressed={saved}
-            onClick={() => toggleSaved(a)}
+            aria-pressed={favorite}
+            onClick={() => toggleFavorite(a)}
             className={`rounded-sm border px-3 py-2.5 font-mono text-xs uppercase tracking-wider ${
-              saved
+              favorite
                 ? "border-amber text-amber"
                 : "border-edge text-chalk hover:border-chalk-dim"
             }`}
           >
-            {saved ? "★ On the list" : "☆ Add to list"}
+            {favorite ? "★ Favorite" : "☆ Favorite"}
+          </button>
+          <button
+            type="button"
+            aria-pressed={flagged}
+            onClick={() => togglePriority(a)}
+            className={`rounded-sm border px-3 py-2.5 font-mono text-xs uppercase tracking-wider ${
+              flagged
+                ? "border-alert text-chalk"
+                : "border-edge text-chalk hover:border-chalk-dim"
+            }`}
+          >
+            {flagged ? "⚑ Priority" : "⚐ Priority"}
           </button>
           <button
             type="button"
             aria-pressed={done}
             onClick={() => toggleDone(a)}
-            className={`rounded-sm border px-3 py-2.5 font-mono text-xs uppercase tracking-wider ${
+            className={`col-span-2 rounded-sm border px-3 py-2.5 font-mono text-xs uppercase tracking-wider ${
               done
                 ? "border-amber text-amber"
                 : "border-edge text-chalk hover:border-chalk-dim"
