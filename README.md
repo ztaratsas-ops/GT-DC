@@ -42,15 +42,15 @@ npm run build      # type-check + production build to dist/
 npm run preview    # serve the production build locally
 ```
 
-One-command redeploy (Netlify free tier; first run: `npx netlify-cli login`
-and `npx netlify-cli init` once):
+**Live deploy:** GitHub Pages, automatic. Every push to the deploy branch
+rebuilds and republishes via `.github/workflows/deploy.yml` — the
+one-command redeploy is `git push`. The site lives at
+<https://ztaratsas-ops.github.io/GT-DC/>.
 
-```sh
-npm run deploy
-```
-
-Any static host works — `dist/` is the whole app. Routing is hash-based,
-so no redirect rules are needed on GitHub Pages/Netlify/Vercel.
+Any other static host also works — `dist/` is the whole app, built with a
+relative base, and routing is hash-based so no redirect rules are needed.
+(`npm run deploy` is wired for Netlify if you ever prefer it; first run:
+`npx netlify-cli login` + `npx netlify-cli init`.)
 
 `npm run icons` regenerates the PWA icons (`scripts/make-icons.mjs`).
 
