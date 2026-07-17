@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-board: #17171a;
+  --color-panel: #1f1f24;
+  --color-edge: #2c2c33;
+  --color-chalk: #e8e6e1;
+  --color-chalk-dim: #9b988f;
+  --color-amber: #f5a623;
+  --color-alert: #bf2033;
+
+  /* WMATA line colors — functional indicators only */
+  --color-metro-red: #bf0d3e;
+  --color-metro-orange: #ed8b00;
+  --color-metro-blue: #009cde;
+  --color-metro-green: #00b140;
+  --color-metro-yellow: #ffd100;
+  --color-metro-silver: #919d9d;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-board);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-chalk);
+  background: var(--color-board);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus, everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+/* The amber "LED" glow — the one indulgence */
+.led {
+  color: var(--color-amber);
+  text-shadow: 0 0 14px rgba(245, 166, 35, 0.45);
+}
+
+.board-flip {
+  animation: board-flip 260ms ease-out;
+}
+
+@keyframes board-flip {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  60% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-flip {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Leaflet dark-mode chrome */
+.leaflet-container {
+  background: var(--color-board);
+  font-family: var(--font-body);
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--color-panel);
+  color: var(--color-chalk);
+  border: 1px solid var(--color-edge);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+}
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--color-chalk-dim);
+}
+.leaflet-bar a {
+  background: var(--color-panel);
+  color: var(--color-chalk);
+  border-bottom: 1px solid var(--color-edge);
+}
+.leaflet-bar a:hover {
+  background: var(--color-edge);
+  color: var(--color-amber);
+}
+.leaflet-control-attribution {
+  background: rgba(23, 23, 26, 0.8) !important;
+  color: var(--color-chalk-dim) !important;
+}
+.leaflet-control-attribution a {
+  color: var(--color-chalk-dim) !important;
+}

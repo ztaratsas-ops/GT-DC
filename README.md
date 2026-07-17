@@ -1,0 +1,62 @@
+# Fall Line
+
+A one-person life app for Zoe's DC fall (Aug 23 – Dec 4, 2026). Phase 1 —
+**Do Something**: the "what do I do right now" engine, the bucket list, and
+the neighborhood map, styled as a transit departures board.
+
+All content lives in `src/data/seed.json` (73 DC activities with
+hand-written notes). Content edits never require touching components.
+
+## Run it
+
+```sh
+npm install
+npm run dev
+```
+
+Open **http://localhost:5173** in your browser.
+
+## What's in Phase 1
+
+- **Now** — four one-tap filters (who / time / temperature / budget) →
+  three matching activities as a departures board. Temperature auto-detects
+  from Open-Meteo (≥68 warm · 48–67 chilly · <48 cold) and is always
+  overridable. Shuffle re-rolls. Tap a departure for the detail sheet:
+  cost, how to get there from home, hours to budget, the hand-written note,
+  "Open in Maps," website, add to list. Day-trip / weekend-trip surface
+  the standing routes out of the city (Shenandoah, NYC, Charleston, Atlanta).
+- **List** — every activity as a bucket list grouped by category, checkable,
+  with a progress bar and all / free / not-yet / done filters. Persists in
+  `localStorage` behind a typed wrapper (`src/lib/storage.ts`).
+- **Map** — neighborhoods pinned (not venues), sized by activity count,
+  home turf in amber. Tap a pin to see what's there. "Open in Maps" uses a
+  Google Maps search URL so directions start from wherever you are.
+
+Installable PWA: on Android Chrome, ⋮ → *Add to home screen*. Works
+offline after first load (map tiles and weather cache at runtime).
+
+## Build & deploy
+
+```sh
+npm run build      # type-check + production build to dist/
+npm run preview    # serve the production build locally
+```
+
+One-command redeploy (Netlify free tier; first run: `npx netlify-cli login`
+and `npx netlify-cli init` once):
+
+```sh
+npm run deploy
+```
+
+Any static host works — `dist/` is the whole app. Routing is hash-based,
+so no redirect rules are needed on GitHub Pages/Netlify/Vercel.
+
+`npm run icons` regenerates the PWA icons (`scripts/make-icons.mjs`).
+
+## Later phases
+
+Phase 2 (My Week), 3 (Food), 4 (People & Jobs), 5 (Google Calendar sync),
+6 (Multi-city + Settings) per the build brief. The seed already carries
+their data (`weeklyRhythm`, `recipeLibrary`, `careerTracker`, `datedEvents`,
+`cities`).

@@ -1,0 +1,3004 @@
+{
+  "meta": {
+    "user": "Zoe",
+    "window": {
+      "start": "2026-08-23",
+      "end": "2026-12-04"
+    },
+    "activeCity": "DC",
+    "note": "Multi-city personal life app. DC is built out first; Charleston and Atlanta are scaffolded with empty activity lists to be filled later. Everything city-specific is tagged by `city`."
+  },
+  "cities": {
+    "DC": {
+      "label": "Washington, DC",
+      "home": {
+        "address": "Stanton Park, Capitol Hill (near the Supreme Court)",
+        "coords": [
+          38.8899,
+          -76.9967
+        ],
+        "note": "Editable in settings. One block from SCOTUS."
+      },
+      "work": {
+        "address": "TBD — set once internship location is known",
+        "coords": null,
+        "note": "Editable. Drives commute estimates and the Metro-pass-vs-pay decision."
+      },
+      "transport": [
+        "electric scooter (primary Sept-Oct)",
+        "Metro",
+        "walk",
+        "bus after dark once cold"
+      ],
+      "neighborhoods": {
+        "Capitol Hill": [
+          38.8899,
+          -76.9967
+        ],
+        "H Street NE": [
+          38.9001,
+          -76.991
+        ],
+        "NoMa": [
+          38.907,
+          -77.003
+        ],
+        "Edgewood": [
+          38.923,
+          -76.9895
+        ],
+        "Brookland": [
+          38.933,
+          -76.986
+        ],
+        "National Mall": [
+          38.8895,
+          -77.023
+        ],
+        "Penn Quarter": [
+          38.897,
+          -77.022
+        ],
+        "Chinatown": [
+          38.8985,
+          -77.0219
+        ],
+        "Downtown": [
+          38.901,
+          -77.031
+        ],
+        "L'Enfant": [
+          38.8845,
+          -77.025
+        ],
+        "Dupont Circle": [
+          38.9097,
+          -77.0434
+        ],
+        "Kalorama": [
+          38.916,
+          -77.05
+        ],
+        "U Street": [
+          38.9169,
+          -77.028
+        ],
+        "Shaw": [
+          38.913,
+          -77.022
+        ],
+        "Logan Circle": [
+          38.9095,
+          -77.0295
+        ],
+        "Adams Morgan": [
+          38.921,
+          -77.042
+        ],
+        "Georgetown": [
+          38.9076,
+          -77.0723
+        ],
+        "Foggy Bottom": [
+          38.899,
+          -77.05
+        ],
+        "The Wharf": [
+          38.879,
+          -77.022
+        ],
+        "Navy Yard": [
+          38.876,
+          -77.0
+        ],
+        "Woodley Park": [
+          38.9245,
+          -77.0525
+        ],
+        "Columbia Heights": [
+          38.928,
+          -77.032
+        ],
+        "Mount Pleasant": [
+          38.93,
+          -77.038
+        ],
+        "Northeast": [
+          38.912,
+          -76.97
+        ],
+        "Rock Creek Park": [
+          38.95,
+          -77.05
+        ],
+        "Forest Hills": [
+          38.949,
+          -77.063
+        ],
+        "Alexandria": [
+          38.8048,
+          -77.0469
+        ]
+      }
+    },
+    "Greater DC": {
+      "label": "Greater DC area",
+      "home": {
+        "address": "",
+        "coords": null,
+        "note": ""
+      },
+      "work": {
+        "address": "",
+        "coords": null,
+        "note": ""
+      },
+      "transport": [
+        "car",
+        "Metro",
+        "commuter rail (MARC/VRE)"
+      ],
+      "neighborhoods": {}
+    },
+    "Charleston": {
+      "label": "Charleston, SC",
+      "home": {
+        "address": "",
+        "coords": [
+          32.7765,
+          -79.9311
+        ],
+        "note": "Boyfriend is here; some weekends spent here."
+      },
+      "work": {
+        "address": "",
+        "coords": null,
+        "note": ""
+      },
+      "transport": [
+        "car"
+      ],
+      "neighborhoods": {}
+    },
+    "Atlanta": {
+      "label": "Atlanta, GA",
+      "home": {
+        "address": "",
+        "coords": [
+          33.749,
+          -84.388
+        ],
+        "note": "Home base; go back some weekends."
+      },
+      "work": {
+        "address": "",
+        "coords": null,
+        "note": ""
+      },
+      "transport": [
+        "car",
+        "MARTA"
+      ],
+      "neighborhoods": {}
+    },
+    "Greater Atlanta": {
+      "label": "Greater Atlanta area",
+      "home": {
+        "address": "",
+        "coords": null,
+        "note": ""
+      },
+      "work": {
+        "address": "",
+        "coords": null,
+        "note": ""
+      },
+      "transport": [
+        "car"
+      ],
+      "neighborhoods": {}
+    }
+  },
+  "activities": [
+    {
+      "name": "Library of Congress reading room",
+      "neighborhood": "Capitol Hill",
+      "metroLine": "Walk",
+      "access": "8 min walk",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Library",
+      "url": "https://www.loc.gov",
+      "note": "Get the free reader card your first week. This is your cold-weather sanctuary and it's across the street.",
+      "free": true,
+      "coords": [
+        38.8899,
+        -76.9967
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Folger Shakespeare Library",
+      "neighborhood": "Capitol Hill",
+      "metroLine": "Walk",
+      "access": "5 min walk",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 1.5,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Library",
+      "url": "https://www.folger.edu",
+      "note": "New public wing. Closed Mondays.",
+      "free": true,
+      "coords": [
+        38.8899,
+        -76.9967
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Supreme Court oral argument",
+      "neighborhood": "Capitol Hill",
+      "metroLine": "Walk",
+      "access": "3 min walk",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo"
+      ],
+      "indoor": true,
+      "months": [
+        10,
+        11,
+        12
+      ],
+      "hours": 4,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Civic",
+      "url": "https://www.supremecourt.gov",
+      "note": "Term starts the first Monday in October. Line forms around 6am. Directly relevant to where you're headed.",
+      "free": true,
+      "coords": [
+        38.8899,
+        -76.9967
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Congressional hearing",
+      "neighborhood": "Capitol Hill",
+      "metroLine": "Red",
+      "access": "Union Station",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Civic",
+      "url": "https://www.congress.gov",
+      "note": "Check committee schedules the night before. Open to the public, just show up.",
+      "free": true,
+      "coords": [
+        38.8899,
+        -76.9967
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "US Botanic Garden conservatory",
+      "neighborhood": "Capitol Hill",
+      "metroLine": "Blue",
+      "access": "Federal Center SW",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": true,
+      "months": [
+        11,
+        12
+      ],
+      "hours": 1,
+      "tempBands": [
+        "chilly",
+        "cold"
+      ],
+      "category": "Outdoor",
+      "url": "https://www.usbg.gov",
+      "note": "A humid jungle room in December. Genuinely restorative when it's grey.",
+      "free": true,
+      "coords": [
+        38.8899,
+        -76.9967
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Eastern Market",
+      "neighborhood": "Capitol Hill",
+      "metroLine": "Blue",
+      "access": "Eastern Market",
+      "paid": false,
+      "costText": "Free to browse",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": false,
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm",
+        "chilly"
+      ],
+      "category": "Market",
+      "url": "https://easternmarket-dc.org",
+      "note": "Sat 7–3 for food, Sun for the flea market. 15 min walk. Make this a habit, not an outing.",
+      "free": true,
+      "coords": [
+        38.8899,
+        -76.9967
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Capitol Hill Books",
+      "neighborhood": "Capitol Hill",
+      "metroLine": "Blue",
+      "access": "Eastern Market",
+      "paid": false,
+      "costText": "Free to browse",
+      "company": [
+        "solo"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 1,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Books",
+      "url": "https://www.capitolhillbooks-dc.com",
+      "note": "Gloriously chaotic. Handwritten snark taped to every shelf.",
+      "free": true,
+      "coords": [
+        38.8899,
+        -76.9967
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "East City Bookshop event",
+      "neighborhood": "Capitol Hill",
+      "metroLine": "Blue",
+      "access": "Eastern Market",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 1.5,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Books",
+      "url": "https://www.eastcitybookshop.com",
+      "note": "Free author events. Low-pressure way to be around people without having to talk to them.",
+      "free": true,
+      "coords": [
+        38.8899,
+        -76.9967
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Congressional Cemetery",
+      "neighborhood": "Capitol Hill",
+      "metroLine": "Blue",
+      "access": "Potomac Ave",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo"
+      ],
+      "indoor": false,
+      "months": [
+        10
+      ],
+      "hours": 1.5,
+      "tempBands": [
+        "warm",
+        "chilly"
+      ],
+      "category": "Outdoor",
+      "url": "https://www.congressionalcemetery.org",
+      "note": "Off-leash dogs sprinting between historic graves. Very DC.",
+      "free": true,
+      "coords": [
+        38.8899,
+        -76.9967
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Tune Inn",
+      "neighborhood": "Capitol Hill",
+      "metroLine": "Walk",
+      "access": "10 min walk",
+      "paid": true,
+      "costText": "$6–12",
+      "company": [
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Bar",
+      "url": "",
+      "note": "Classic Hill dive. Taxidermy, cheap beer, staffers.",
+      "free": false,
+      "coords": [
+        38.8899,
+        -76.9967
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Rose's Luxury",
+      "neighborhood": "Capitol Hill",
+      "metroLine": "Blue",
+      "access": "Eastern Market",
+      "paid": true,
+      "costText": "$70–100",
+      "company": [
+        "date"
+      ],
+      "indoor": true,
+      "months": [
+        10,
+        11,
+        12
+      ],
+      "hours": 2.5,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Food",
+      "url": "https://www.rosesluxury.com",
+      "note": "The splurge. Book the second reservations drop. Save it for a weekend he visits.",
+      "free": false,
+      "coords": [
+        38.8899,
+        -76.9967
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Ambar unlimited small plates",
+      "neighborhood": "Capitol Hill",
+      "metroLine": "Blue",
+      "access": "Eastern Market",
+      "paid": true,
+      "costText": "$45",
+      "company": [
+        "date",
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Food",
+      "url": "https://www.ambarrestaurant.com",
+      "note": "Balkan. The unlimited deal is an actual value, not a gimmick.",
+      "free": false,
+      "coords": [
+        38.8899,
+        -76.9967
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "H Street bar crawl",
+      "neighborhood": "H Street NE",
+      "metroLine": "Walk",
+      "access": "6 blocks",
+      "paid": true,
+      "costText": "$30–60",
+      "company": [
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 4,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Bar",
+      "url": "",
+      "note": "You can walk home. That matters more than you think it does right now.",
+      "free": false,
+      "coords": [
+        38.9001,
+        -76.991
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Copycat Co",
+      "neighborhood": "H Street NE",
+      "metroLine": "Walk",
+      "access": "6 blocks",
+      "paid": true,
+      "costText": "$14–18",
+      "company": [
+        "date"
+      ],
+      "indoor": true,
+      "months": [
+        11,
+        12
+      ],
+      "hours": 2,
+      "tempBands": [
+        "chilly",
+        "cold"
+      ],
+      "category": "Bar",
+      "url": "",
+      "note": "Upstairs speakeasy. Exactly the right kind of warm on a cold night.",
+      "free": false,
+      "coords": [
+        38.9001,
+        -76.991
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Solid State Books",
+      "neighborhood": "H Street NE",
+      "metroLine": "Walk",
+      "access": "6 blocks",
+      "paid": false,
+      "costText": "Free to browse",
+      "company": [
+        "solo"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 1.5,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Books",
+      "url": "https://www.solidstatebooksdc.com",
+      "note": "Cafe and bar inside. Good solo weeknight.",
+      "free": true,
+      "coords": [
+        38.9001,
+        -76.991
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Atlas Performing Arts Center",
+      "neighborhood": "H Street NE",
+      "metroLine": "Walk",
+      "access": "8 blocks",
+      "paid": true,
+      "costText": "$25–50",
+      "company": [
+        "date",
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        10,
+        11,
+        12
+      ],
+      "hours": 2.5,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Arts",
+      "url": "https://www.atlasarts.org",
+      "note": "Ask about student pricing.",
+      "free": false,
+      "coords": [
+        38.9001,
+        -76.991
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Union Market",
+      "neighborhood": "NoMa",
+      "metroLine": "Red",
+      "access": "NoMa-Gallaudet",
+      "paid": true,
+      "costText": "$15–30",
+      "company": [
+        "solo",
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 1.5,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Food",
+      "url": "https://unionmarketdc.com",
+      "note": "The lowest-effort way to be around humans. No plan required.",
+      "free": false,
+      "coords": [
+        38.907,
+        -77.003
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Songbyrd show",
+      "neighborhood": "NoMa",
+      "metroLine": "Red",
+      "access": "NoMa-Gallaudet",
+      "paid": true,
+      "costText": "$15–30",
+      "company": [
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 3,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Music",
+      "url": "https://www.songbyrddc.com",
+      "note": "Small room. Good place to discover a band you'll be smug about later.",
+      "free": false,
+      "coords": [
+        38.907,
+        -77.003
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Metrobar",
+      "neighborhood": "Edgewood",
+      "metroLine": "Red",
+      "access": "Rhode Island Ave",
+      "paid": true,
+      "costText": "$8–14",
+      "company": [
+        "group"
+      ],
+      "indoor": false,
+      "months": [
+        9,
+        10
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm"
+      ],
+      "category": "Bar",
+      "url": "https://metrobardc.com",
+      "note": "A bar inside a decommissioned Metro car. Outdoor, so go before November.",
+      "free": false,
+      "coords": [
+        38.923,
+        -76.9895
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Basilica of the National Shrine",
+      "neighborhood": "Brookland",
+      "metroLine": "Red",
+      "access": "Brookland-CUA",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo"
+      ],
+      "indoor": true,
+      "months": [
+        11,
+        12
+      ],
+      "hours": 1.5,
+      "tempBands": [
+        "chilly",
+        "cold"
+      ],
+      "category": "Attraction",
+      "url": "https://www.nationalshrine.org",
+      "note": "Largest Catholic church in North America. Free. Almost nobody your age goes.",
+      "free": true,
+      "coords": [
+        38.933,
+        -76.986
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "National Gallery of Art",
+      "neighborhood": "National Mall",
+      "metroLine": "Green",
+      "access": "Archives",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": true,
+      "months": [
+        11,
+        12
+      ],
+      "hours": 3,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Museum",
+      "url": "https://www.nga.gov",
+      "note": "20 min walk. The only Leonardo in the Americas is in the West Building.",
+      "free": true,
+      "coords": [
+        38.8895,
+        -77.023
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Portrait Gallery + Kogod Courtyard",
+      "neighborhood": "Penn Quarter",
+      "metroLine": "Red",
+      "access": "Gallery Place",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": true,
+      "months": [
+        11,
+        12
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Museum",
+      "url": "https://npg.si.edu",
+      "note": "Open until 7pm, which makes it a rare after-work museum. The courtyard is the best free place to sit in DC.",
+      "free": true,
+      "coords": [
+        38.897,
+        -77.022
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "African American History & Culture",
+      "neighborhood": "National Mall",
+      "metroLine": "Blue",
+      "access": "Smithsonian",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo"
+      ],
+      "indoor": true,
+      "months": [
+        11,
+        12
+      ],
+      "hours": 4,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Museum",
+      "url": "https://nmaahc.si.edu",
+      "note": "Free timed pass, book weeks out. Start at the bottom. Give it a full day.",
+      "free": true,
+      "coords": [
+        38.8895,
+        -77.023
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Air and Space Museum",
+      "neighborhood": "National Mall",
+      "metroLine": "Green",
+      "access": "L'Enfant Plaza",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo",
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        11,
+        12
+      ],
+      "hours": 3,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Museum",
+      "url": "https://airandspace.si.edu",
+      "note": "Free timed passes released monthly.",
+      "free": true,
+      "coords": [
+        38.8895,
+        -77.023
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Hirshhorn",
+      "neighborhood": "National Mall",
+      "metroLine": "Green",
+      "access": "L'Enfant Plaza",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": true,
+      "months": [
+        11,
+        12
+      ],
+      "hours": 1.5,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Museum",
+      "url": "https://hirshhorn.si.edu",
+      "note": "Small enough to do in an hour. Good when you want a museum, not a pilgrimage.",
+      "free": true,
+      "coords": [
+        38.8895,
+        -77.023
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "National Archives",
+      "neighborhood": "Penn Quarter",
+      "metroLine": "Green",
+      "access": "Archives",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 1.5,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Museum",
+      "url": "https://www.archives.gov",
+      "note": "Constitution, Declaration, Bill of Rights. 20 min walk from your door.",
+      "free": true,
+      "coords": [
+        38.897,
+        -77.022
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Monuments after dark",
+      "neighborhood": "National Mall",
+      "metroLine": "Blue",
+      "access": "Smithsonian",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "date",
+        "group"
+      ],
+      "indoor": false,
+      "months": [
+        9,
+        10
+      ],
+      "hours": 3,
+      "tempBands": [
+        "warm"
+      ],
+      "category": "Outdoor",
+      "url": "https://www.nps.gov",
+      "note": "Do this in September while it's warm. It is the thing people mean when they talk about living here.",
+      "free": true,
+      "coords": [
+        38.8895,
+        -77.023
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Tidal Basin at golden hour",
+      "neighborhood": "National Mall",
+      "metroLine": "Blue",
+      "access": "Smithsonian",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": false,
+      "months": [
+        9,
+        10
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm",
+        "chilly"
+      ],
+      "category": "Outdoor",
+      "url": "https://www.nps.gov",
+      "note": "MLK, FDR and Jefferson on one loop.",
+      "free": true,
+      "coords": [
+        38.8895,
+        -77.023
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Sculpture Garden ice rink",
+      "neighborhood": "National Mall",
+      "metroLine": "Green",
+      "access": "Archives",
+      "paid": true,
+      "costText": "~$18 w/ skates",
+      "company": [
+        "date",
+        "group"
+      ],
+      "indoor": false,
+      "months": [
+        12
+      ],
+      "hours": 2,
+      "tempBands": [
+        "cold"
+      ],
+      "category": "Exercise",
+      "url": "https://www.nga.gov",
+      "note": "Best cold-weather date in the city. Opens around mid-November.",
+      "free": false,
+      "coords": [
+        38.8895,
+        -77.023
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "International Spy Museum",
+      "neighborhood": "L'Enfant",
+      "metroLine": "Green",
+      "access": "L'Enfant Plaza",
+      "paid": true,
+      "costText": "$28–35",
+      "company": [
+        "date",
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        11,
+        12
+      ],
+      "hours": 3,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Museum",
+      "url": "https://www.spymuseum.org",
+      "note": "Pricey, but relevant to everything you want to do professionally.",
+      "free": false,
+      "coords": [
+        38.8845,
+        -77.025
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Planet Word",
+      "neighborhood": "Downtown",
+      "metroLine": "Blue",
+      "access": "McPherson Sq",
+      "paid": false,
+      "costText": "Free (donation)",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": true,
+      "months": [
+        11,
+        12
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Museum",
+      "url": "https://planetwordmuseum.org",
+      "note": "Underrated. Reserve a free timed ticket.",
+      "free": true,
+      "coords": [
+        38.901,
+        -77.031
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Kramers",
+      "neighborhood": "Dupont Circle",
+      "metroLine": "Red",
+      "access": "Dupont Circle",
+      "paid": true,
+      "costText": "$0–30",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": true,
+      "months": [
+        11,
+        12
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Books",
+      "url": "https://www.kramers.com",
+      "note": "Bookstore, bar, restaurant, open late. One of the great solo nights in America.",
+      "free": false,
+      "coords": [
+        38.9097,
+        -77.0434
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Dupont FRESHFARM market",
+      "neighborhood": "Dupont Circle",
+      "metroLine": "Red",
+      "access": "Dupont Circle",
+      "paid": false,
+      "costText": "Free to browse",
+      "company": [
+        "solo"
+      ],
+      "indoor": false,
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "hours": 1.5,
+      "tempBands": [
+        "warm",
+        "chilly"
+      ],
+      "category": "Market",
+      "url": "https://freshfarm.org",
+      "note": "Sundays, 8:30–1:30. Best farmers market in the city.",
+      "free": true,
+      "coords": [
+        38.9097,
+        -77.0434
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Phillips Collection",
+      "neighborhood": "Dupont Circle",
+      "metroLine": "Red",
+      "access": "Dupont Circle",
+      "paid": true,
+      "costText": "$16–20 student",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": true,
+      "months": [
+        11,
+        12
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Museum",
+      "url": "https://www.phillipscollection.org",
+      "note": "Sit in the Rothko Room for ten minutes. That's the whole visit.",
+      "free": false,
+      "coords": [
+        38.9097,
+        -77.0434
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Phillips after 5",
+      "neighborhood": "Dupont Circle",
+      "metroLine": "Red",
+      "access": "Dupont Circle",
+      "paid": true,
+      "costText": "~$20",
+      "company": [
+        "solo",
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        10,
+        11
+      ],
+      "hours": 3,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Arts",
+      "url": "https://www.phillipscollection.org",
+      "note": "First Thursday. A museum turns into a party. Solo-friendly by design.",
+      "free": false,
+      "coords": [
+        38.9097,
+        -77.0434
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Mansion on O Street",
+      "neighborhood": "Dupont Circle",
+      "metroLine": "Red",
+      "access": "Dupont Circle",
+      "paid": true,
+      "costText": "$25–45",
+      "company": [
+        "date",
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        11
+      ],
+      "hours": 2.5,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Attraction",
+      "url": "https://omansion.com",
+      "note": "70 secret doors. Deeply, wonderfully strange.",
+      "free": false,
+      "coords": [
+        38.9097,
+        -77.0434
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Embassy Row walk",
+      "neighborhood": "Kalorama",
+      "metroLine": "Red",
+      "access": "Dupont Circle",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": false,
+      "months": [
+        10
+      ],
+      "hours": 1.5,
+      "tempBands": [
+        "warm",
+        "chilly"
+      ],
+      "category": "Outdoor",
+      "url": "",
+      "note": "Massachusetts Ave. Peak foliage and fifty embassies.",
+      "free": true,
+      "coords": [
+        38.916,
+        -77.05
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Ben's Chili Bowl",
+      "neighborhood": "U Street",
+      "metroLine": "Green",
+      "access": "U Street",
+      "paid": true,
+      "costText": "$10–18",
+      "company": [
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 1,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Food",
+      "url": "https://benschilibowl.com",
+      "note": "Since 1958. Go late.",
+      "free": false,
+      "coords": [
+        38.9169,
+        -77.028
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "9:30 Club show",
+      "neighborhood": "U Street",
+      "metroLine": "Green",
+      "access": "U Street",
+      "paid": true,
+      "costText": "$25–60",
+      "company": [
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 4,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Music",
+      "url": "https://www.930.com",
+      "note": "There's a real argument it's the best mid-size venue in America.",
+      "free": false,
+      "coords": [
+        38.9169,
+        -77.028
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Black Cat show",
+      "neighborhood": "U Street",
+      "metroLine": "Green",
+      "access": "U Street",
+      "paid": true,
+      "costText": "$15–30",
+      "company": [
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 3.5,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Music",
+      "url": "https://www.blackcatdc.com",
+      "note": "Cheaper indie shows. Lower stakes.",
+      "free": false,
+      "coords": [
+        38.9169,
+        -77.028
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "African American Civil War Museum",
+      "neighborhood": "U Street",
+      "metroLine": "Green",
+      "access": "U Street",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo"
+      ],
+      "indoor": true,
+      "months": [
+        11
+      ],
+      "hours": 1,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Museum",
+      "url": "https://www.afroamcivilwar.org",
+      "note": "Small, free, quick.",
+      "free": true,
+      "coords": [
+        38.9169,
+        -77.028
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Compass Rose",
+      "neighborhood": "Logan Circle",
+      "metroLine": "Green",
+      "access": "U Street",
+      "paid": true,
+      "costText": "$35–55",
+      "company": [
+        "date"
+      ],
+      "indoor": true,
+      "months": [
+        11,
+        12
+      ],
+      "hours": 2,
+      "tempBands": [
+        "chilly",
+        "cold"
+      ],
+      "category": "Food",
+      "url": "https://www.compassrosedc.com",
+      "note": "Global street food in a very cozy room.",
+      "free": false,
+      "coords": [
+        38.9095,
+        -77.0295
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Adams Morgan night out",
+      "neighborhood": "Adams Morgan",
+      "metroLine": "Red",
+      "access": "Woodley Park",
+      "paid": true,
+      "costText": "$25–60",
+      "company": [
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10
+      ],
+      "hours": 4,
+      "tempBands": [
+        "warm",
+        "chilly"
+      ],
+      "category": "Bar",
+      "url": "",
+      "note": "Jumbo slice at 2am is the entire point. Do not fight it.",
+      "free": false,
+      "coords": [
+        38.921,
+        -77.042
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Georgetown waterfront + C&O towpath",
+      "neighborhood": "Georgetown",
+      "metroLine": "Blue",
+      "access": "Foggy Bottom",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": false,
+      "months": [
+        10
+      ],
+      "hours": 3,
+      "tempBands": [
+        "warm",
+        "chilly"
+      ],
+      "category": "Outdoor",
+      "url": "https://www.nps.gov",
+      "note": "No Metro stop. Bus, scooter, or a 20 min walk. Late October is the peak.",
+      "free": true,
+      "coords": [
+        38.9076,
+        -77.0723
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Dumbarton Oaks gardens",
+      "neighborhood": "Georgetown",
+      "metroLine": "Blue",
+      "access": "Foggy Bottom",
+      "paid": true,
+      "costText": "$7–12",
+      "company": [
+        "date"
+      ],
+      "indoor": false,
+      "months": [
+        10
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm",
+        "chilly"
+      ],
+      "category": "Outdoor",
+      "url": "https://www.doaks.org",
+      "note": "Closes for the season around Halloween. October or never.",
+      "free": false,
+      "coords": [
+        38.9076,
+        -77.0723
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Georgetown GLOW",
+      "neighborhood": "Georgetown",
+      "metroLine": "Blue",
+      "access": "Foggy Bottom",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "date",
+        "group"
+      ],
+      "indoor": false,
+      "months": [
+        12
+      ],
+      "hours": 1.5,
+      "tempBands": [
+        "cold"
+      ],
+      "category": "Seasonal",
+      "url": "https://www.georgetowndc.com",
+      "note": "Free public light installations.",
+      "free": true,
+      "coords": [
+        38.9076,
+        -77.0723
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Kennedy Center Millennium Stage",
+      "neighborhood": "Foggy Bottom",
+      "metroLine": "Blue",
+      "access": "Foggy Bottom-GWU",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 1.5,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Arts",
+      "url": "https://www.kennedy-center.org",
+      "note": "Free performances. Check the schedule every Monday. Free shuttle from the Metro.",
+      "free": true,
+      "coords": [
+        38.899,
+        -77.05
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Kennedy Center rooftop terrace",
+      "neighborhood": "Foggy Bottom",
+      "metroLine": "Blue",
+      "access": "Foggy Bottom-GWU",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": false,
+      "months": [
+        9,
+        10
+      ],
+      "hours": 1,
+      "tempBands": [
+        "warm",
+        "chilly"
+      ],
+      "category": "Outdoor",
+      "url": "https://www.kennedy-center.org",
+      "note": "Free, and the best sunset over the Potomac. Almost nobody goes just for this.",
+      "free": true,
+      "coords": [
+        38.899,
+        -77.05
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "MyTix show at the Kennedy Center",
+      "neighborhood": "Foggy Bottom",
+      "metroLine": "Blue",
+      "access": "Foggy Bottom-GWU",
+      "paid": true,
+      "costText": "$15–25",
+      "company": [
+        "date",
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 3,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Arts",
+      "url": "https://www.kennedy-center.org",
+      "note": "You're already signed up. Now actually use it — check for releases weekly.",
+      "free": false,
+      "coords": [
+        38.899,
+        -77.05
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "The Wharf boardwalk",
+      "neighborhood": "The Wharf",
+      "metroLine": "Green",
+      "access": "Waterfront",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": false,
+      "months": [
+        9,
+        10
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm",
+        "chilly"
+      ],
+      "category": "Outdoor",
+      "url": "https://www.wharfdc.com",
+      "note": "Free fire pits and Adirondack chairs right on the water.",
+      "free": true,
+      "coords": [
+        38.879,
+        -77.022
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "The Anthem show",
+      "neighborhood": "The Wharf",
+      "metroLine": "Green",
+      "access": "Waterfront",
+      "paid": true,
+      "costText": "$40–90",
+      "company": [
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 4,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Music",
+      "url": "https://www.theanthemdc.com",
+      "note": "Big touring acts.",
+      "free": false,
+      "coords": [
+        38.879,
+        -77.022
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Union Stage show",
+      "neighborhood": "The Wharf",
+      "metroLine": "Green",
+      "access": "Waterfront",
+      "paid": true,
+      "costText": "$20–35",
+      "company": [
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 3,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Music",
+      "url": "https://www.unionstage.com",
+      "note": "Smaller and cheaper than the Anthem, same waterfront.",
+      "free": false,
+      "coords": [
+        38.879,
+        -77.022
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Wharf ice rink",
+      "neighborhood": "The Wharf",
+      "metroLine": "Green",
+      "access": "Waterfront",
+      "paid": true,
+      "costText": "~$18 w/ skates",
+      "company": [
+        "date",
+        "group"
+      ],
+      "indoor": false,
+      "months": [
+        12
+      ],
+      "hours": 2,
+      "tempBands": [
+        "cold"
+      ],
+      "category": "Exercise",
+      "url": "https://www.wharfdc.com",
+      "note": "A rink on the water. Opens around Thanksgiving.",
+      "free": false,
+      "coords": [
+        38.879,
+        -77.022
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Nationals game",
+      "neighborhood": "Navy Yard",
+      "metroLine": "Green",
+      "access": "Navy Yard-Ballpark",
+      "paid": true,
+      "costText": "$15–45",
+      "company": [
+        "group"
+      ],
+      "indoor": false,
+      "months": [
+        9
+      ],
+      "hours": 4,
+      "tempBands": [
+        "warm"
+      ],
+      "category": "Sports",
+      "url": "https://www.mlb.com/nationals",
+      "note": "Season ends in late September. Upper deck is cheap. This one has a deadline.",
+      "free": false,
+      "coords": [
+        38.876,
+        -77.0
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Anacostia Riverwalk Trail",
+      "neighborhood": "Navy Yard",
+      "metroLine": "Green",
+      "access": "Navy Yard-Ballpark",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo"
+      ],
+      "indoor": false,
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "hours": 1.5,
+      "tempBands": [
+        "warm",
+        "chilly"
+      ],
+      "category": "Exercise",
+      "url": "",
+      "note": "20 miles of paved trail. Perfect scooter route.",
+      "free": true,
+      "coords": [
+        38.876,
+        -77.0
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Bluejacket Brewery",
+      "neighborhood": "Navy Yard",
+      "metroLine": "Green",
+      "access": "Navy Yard-Ballpark",
+      "paid": true,
+      "costText": "$8–16",
+      "company": [
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Bar",
+      "url": "https://www.bluejacketdc.com",
+      "note": "",
+      "free": false,
+      "coords": [
+        38.876,
+        -77.0
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "ZooLights",
+      "neighborhood": "Woodley Park",
+      "metroLine": "Red",
+      "access": "Woodley Park",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "date",
+        "group"
+      ],
+      "indoor": false,
+      "months": [
+        12
+      ],
+      "hours": 2,
+      "tempBands": [
+        "cold"
+      ],
+      "category": "Seasonal",
+      "url": "https://nationalzoo.si.edu",
+      "note": "Free, needs a free pass. One of the great cheap dates.",
+      "free": true,
+      "coords": [
+        38.9245,
+        -77.0525
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "National Zoo",
+      "neighborhood": "Woodley Park",
+      "metroLine": "Red",
+      "access": "Woodley Park",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": false,
+      "months": [
+        10
+      ],
+      "hours": 3,
+      "tempBands": [
+        "warm",
+        "chilly"
+      ],
+      "category": "Attraction",
+      "url": "https://nationalzoo.si.edu",
+      "note": "Free entry pass required.",
+      "free": true,
+      "coords": [
+        38.9245,
+        -77.0525
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Politics and Prose author talk",
+      "neighborhood": "Forest Hills",
+      "metroLine": "Red",
+      "access": "Van Ness-UDC",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Books",
+      "url": "https://www.politics-prose.com",
+      "note": "Free talks nearly every night. The single best way to spend an evening alone without feeling alone.",
+      "free": true,
+      "coords": [
+        38.949,
+        -77.063
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Meridian Hill drum circle",
+      "neighborhood": "Columbia Heights",
+      "metroLine": "Green",
+      "access": "Columbia Heights",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo",
+        "group"
+      ],
+      "indoor": false,
+      "months": [
+        9,
+        10
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm"
+      ],
+      "category": "Outdoor",
+      "url": "",
+      "note": "Sundays, afternoon, been going for decades. Just show up and sit.",
+      "free": true,
+      "coords": [
+        38.928,
+        -77.032
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Columbia Heights food crawl",
+      "neighborhood": "Columbia Heights",
+      "metroLine": "Green",
+      "access": "Columbia Heights",
+      "paid": true,
+      "costText": "$12–25",
+      "company": [
+        "solo",
+        "group"
+      ],
+      "indoor": true,
+      "months": [
+        11,
+        12
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Food",
+      "url": "",
+      "note": "Salvadoran and Ethiopian, cheap and excellent.",
+      "free": false,
+      "coords": [
+        38.928,
+        -77.032
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Mount Pleasant wander",
+      "neighborhood": "Mount Pleasant",
+      "metroLine": "Green",
+      "access": "Columbia Heights",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo"
+      ],
+      "indoor": false,
+      "months": [
+        10
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm",
+        "chilly"
+      ],
+      "category": "Outdoor",
+      "url": "",
+      "note": "Feels like a small town that got swallowed by a city.",
+      "free": true,
+      "coords": [
+        38.93,
+        -77.038
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "National Arboretum",
+      "neighborhood": "Northeast",
+      "metroLine": "None",
+      "access": "Rideshare or scooter",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": false,
+      "months": [
+        10
+      ],
+      "hours": 3,
+      "tempBands": [
+        "warm",
+        "chilly"
+      ],
+      "category": "Outdoor",
+      "url": "https://www.usna.usda.gov",
+      "note": "The Capitol Columns standing in a field. Peak foliage, awkward transit, worth it.",
+      "free": true,
+      "coords": [
+        38.912,
+        -76.97
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Kingman Island",
+      "neighborhood": "Northeast",
+      "metroLine": "Blue",
+      "access": "Stadium-Armory",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo"
+      ],
+      "indoor": false,
+      "months": [
+        10
+      ],
+      "hours": 2,
+      "tempBands": [
+        "warm",
+        "chilly"
+      ],
+      "category": "Outdoor",
+      "url": "https://kingmanisland.org",
+      "note": "Wetland trails inside the city. Nearly nobody knows it's there.",
+      "free": true,
+      "coords": [
+        38.912,
+        -76.97
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Rock Creek Park hike",
+      "neighborhood": "Rock Creek Park",
+      "metroLine": "Red",
+      "access": "Cleveland Park",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo",
+        "group"
+      ],
+      "indoor": false,
+      "months": [
+        10,
+        11
+      ],
+      "hours": 3,
+      "tempBands": [
+        "warm",
+        "chilly"
+      ],
+      "category": "Exercise",
+      "url": "https://www.nps.gov",
+      "note": "Actual hiking, inside city limits. Peak leaves late October.",
+      "free": true,
+      "coords": [
+        38.95,
+        -77.05
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Old Town Alexandria",
+      "neighborhood": "Alexandria",
+      "metroLine": "Blue",
+      "access": "King St-Old Town",
+      "paid": false,
+      "costText": "Free to walk",
+      "company": [
+        "solo",
+        "date"
+      ],
+      "indoor": false,
+      "months": [
+        10,
+        12
+      ],
+      "hours": 5,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Day Trip",
+      "url": "https://www.visitalexandria.com",
+      "note": "Free trolley from the Metro to the waterfront. December here is genuinely magic.",
+      "free": true,
+      "coords": [
+        38.8048,
+        -77.0469
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "MLK Library workspace",
+      "neighborhood": "Downtown",
+      "metroLine": "Red",
+      "access": "Gallery Place",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo"
+      ],
+      "indoor": true,
+      "months": [
+        11,
+        12
+      ],
+      "hours": 3,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Library",
+      "url": "https://www.dclibrary.org",
+      "note": "Renovated, rooftop terrace, cafe. Free, and better than most coffee shops.",
+      "free": true,
+      "coords": [
+        38.901,
+        -77.031
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Downtown Holiday Market",
+      "neighborhood": "Penn Quarter",
+      "metroLine": "Red",
+      "access": "Gallery Place",
+      "paid": false,
+      "costText": "Free to browse",
+      "company": [
+        "solo",
+        "group"
+      ],
+      "indoor": false,
+      "months": [
+        12
+      ],
+      "hours": 1.5,
+      "tempBands": [
+        "cold"
+      ],
+      "category": "Seasonal",
+      "url": "https://downtownholidaymarket.com",
+      "note": "Roughly late Nov through Dec 23.",
+      "free": true,
+      "coords": [
+        38.897,
+        -77.022
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "November Project (Wed)",
+      "neighborhood": "National Mall",
+      "metroLine": "Blue",
+      "access": "Lincoln Memorial",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "group"
+      ],
+      "indoor": false,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 1,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Exercise",
+      "url": "https://november-project.com/washington-dc/",
+      "note": "6:20am at the Lincoln Memorial steps. Free forever, never cancelled for weather. Just show up.",
+      "free": true,
+      "coords": [
+        38.8895,
+        -77.023
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "November Project (Mon)",
+      "neighborhood": "Columbia Heights",
+      "metroLine": "Green",
+      "access": "Columbia Heights",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "group"
+      ],
+      "indoor": false,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 1,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Exercise",
+      "url": "https://november-project.com/washington-dc/",
+      "note": "6:30am, Joan of Arc statue, Meridian Hill Park. Hill repeats.",
+      "free": true,
+      "coords": [
+        38.928,
+        -77.032
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Mall monument run loop",
+      "neighborhood": "National Mall",
+      "metroLine": "Walk",
+      "access": "From your door",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo"
+      ],
+      "indoor": false,
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "hours": 1,
+      "tempBands": [
+        "warm",
+        "chilly"
+      ],
+      "category": "Exercise",
+      "url": "",
+      "note": "About 5 miles out and back from Stanton Park. Free, and there is nowhere better to run.",
+      "free": true,
+      "coords": [
+        38.8895,
+        -77.023
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Sherwood Recreation Center",
+      "neighborhood": "Capitol Hill",
+      "metroLine": "Walk",
+      "access": "10 min walk",
+      "paid": false,
+      "costText": "Free",
+      "company": [
+        "solo"
+      ],
+      "indoor": true,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hours": 1,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Exercise",
+      "url": "https://dpr.dc.gov",
+      "note": "DC Parks & Rec facilities are free. Wildly underused. Start here before paying for a gym.",
+      "free": true,
+      "coords": [
+        38.8899,
+        -76.9967
+      ],
+      "city": "DC"
+    },
+    {
+      "name": "Free trial week at a gym",
+      "neighborhood": "Capitol Hill",
+      "metroLine": "Blue",
+      "access": "Varies",
+      "paid": false,
+      "costText": "Free (then $$)",
+      "company": [
+        "solo"
+      ],
+      "indoor": true,
+      "months": [
+        9
+      ],
+      "hours": 1,
+      "tempBands": [
+        "warm",
+        "chilly",
+        "cold"
+      ],
+      "category": "Exercise",
+      "url": "https://www.corepoweryoga.com",
+      "note": "CorePower does a free first week, Orangetheory a free first class, solidcore a discounted intro. Stack them across September before committing.",
+      "free": true,
+      "coords": [
+        38.8899,
+        -76.9967
+      ],
+      "city": "DC"
+    }
+  ],
+  "recipeLibrary": {
+    "note": "Starter library. The app should let Zoe add/edit recipes and set cuisine preferences, serving counts, and max prep time; these seed a few versatile weeknight-friendly options. mealType: breakfast|lunch|dinner|snack. prepMinutes is hands-on time.",
+    "preferences": {
+      "cuisines": [
+        "set in app — placeholder"
+      ],
+      "mealsPerWeek": {
+        "breakfast": 5,
+        "lunch": 5,
+        "dinner": 5,
+        "snacks": "as needed"
+      },
+      "maxPrepMinutesWeeknight": 20,
+      "batchDay": "Sunday",
+      "constraints": [
+        "Tue & Wed need grab-and-go dinner eaten by 5:45 before class"
+      ]
+    },
+    "recipes": [
+      {
+        "name": "Sheet-pan chicken + veg",
+        "cuisine": "American",
+        "mealType": "dinner",
+        "servings": 4,
+        "prepMinutes": 15,
+        "cookMinutes": 30,
+        "batchable": true,
+        "ingredients": [
+          {
+            "item": "chicken thighs",
+            "qty": 2,
+            "unit": "lb",
+            "aisle": "meat"
+          },
+          {
+            "item": "broccoli",
+            "qty": 2,
+            "unit": "heads",
+            "aisle": "produce"
+          },
+          {
+            "item": "sweet potato",
+            "qty": 2,
+            "unit": "",
+            "aisle": "produce"
+          },
+          {
+            "item": "olive oil",
+            "qty": 3,
+            "unit": "tbsp",
+            "aisle": "pantry"
+          }
+        ],
+        "steps": [
+          "Chop veg",
+          "Toss everything in oil + salt",
+          "Roast 425F 30 min"
+        ],
+        "tags": [
+          "meal-prep",
+          "one-pan"
+        ]
+      },
+      {
+        "name": "Overnight oats",
+        "cuisine": "American",
+        "mealType": "breakfast",
+        "servings": 5,
+        "prepMinutes": 10,
+        "cookMinutes": 0,
+        "batchable": true,
+        "ingredients": [
+          {
+            "item": "rolled oats",
+            "qty": 2.5,
+            "unit": "cup",
+            "aisle": "pantry"
+          },
+          {
+            "item": "milk",
+            "qty": 2.5,
+            "unit": "cup",
+            "aisle": "dairy"
+          },
+          {
+            "item": "chia seeds",
+            "qty": 5,
+            "unit": "tbsp",
+            "aisle": "pantry"
+          },
+          {
+            "item": "berries",
+            "qty": 1,
+            "unit": "pint",
+            "aisle": "produce"
+          }
+        ],
+        "steps": [
+          "Divide into 5 jars",
+          "Add oats/milk/chia",
+          "Top with berries",
+          "Fridge overnight"
+        ],
+        "tags": [
+          "make-ahead",
+          "no-cook",
+          "grab-and-go"
+        ]
+      },
+      {
+        "name": "Grain bowl (grab-and-go)",
+        "cuisine": "Mediterranean",
+        "mealType": "dinner",
+        "servings": 4,
+        "prepMinutes": 20,
+        "cookMinutes": 20,
+        "batchable": true,
+        "ingredients": [
+          {
+            "item": "quinoa",
+            "qty": 1.5,
+            "unit": "cup",
+            "aisle": "pantry"
+          },
+          {
+            "item": "chickpeas",
+            "qty": 2,
+            "unit": "can",
+            "aisle": "pantry"
+          },
+          {
+            "item": "cucumber",
+            "qty": 1,
+            "unit": "",
+            "aisle": "produce"
+          },
+          {
+            "item": "feta",
+            "qty": 4,
+            "unit": "oz",
+            "aisle": "dairy"
+          },
+          {
+            "item": "hummus",
+            "qty": 1,
+            "unit": "tub",
+            "aisle": "deli"
+          }
+        ],
+        "steps": [
+          "Cook quinoa",
+          "Roast chickpeas",
+          "Assemble bowls",
+          "Keeps 4 days — this is your Tue/Wed class dinner"
+        ],
+        "tags": [
+          "meal-prep",
+          "class-night",
+          "cold-ok"
+        ]
+      }
+    ]
+  },
+  "weeklyRhythm": {
+    "note": "0=Sunday..6=Saturday. kind: fixed=work/class (immovable), anchor=isolation-insurance (do it even when you don't want to), habit=everything else.",
+    "days": {
+      "0": [
+        [
+          "09:00",
+          "11:00",
+          "Slow morning",
+          "habit"
+        ],
+        [
+          "11:00",
+          "13:00",
+          "Grocery run",
+          "habit"
+        ],
+        [
+          "13:00",
+          "15:00",
+          "Meal prep — Tue & Wed dinners",
+          "anchor"
+        ],
+        [
+          "15:00",
+          "16:00",
+          "Deep reset + laundry",
+          "anchor"
+        ],
+        [
+          "16:00",
+          "16:30",
+          "Budget check",
+          "anchor"
+        ],
+        [
+          "16:30",
+          "17:30",
+          "Homework + week plan",
+          "anchor"
+        ],
+        [
+          "19:00",
+          "20:00",
+          "Call boyfriend",
+          "anchor"
+        ],
+        [
+          "20:00",
+          "20:15",
+          "Pick Saturday's neighborhood",
+          "anchor"
+        ]
+      ],
+      "1": [
+        [
+          "06:15",
+          "06:30",
+          "Meditate",
+          "habit"
+        ],
+        [
+          "07:00",
+          "08:00",
+          "Gym or run",
+          "habit"
+        ],
+        [
+          "09:00",
+          "17:00",
+          "Internship",
+          "fixed"
+        ],
+        [
+          "17:30",
+          "17:40",
+          "Room reset",
+          "habit"
+        ],
+        [
+          "18:00",
+          "19:00",
+          "Cook dinner",
+          "habit"
+        ],
+        [
+          "19:00",
+          "20:00",
+          "Laundry",
+          "habit"
+        ],
+        [
+          "20:00",
+          "21:00",
+          "Call boyfriend",
+          "anchor"
+        ]
+      ],
+      "2": [
+        [
+          "06:15",
+          "06:30",
+          "Meditate",
+          "habit"
+        ],
+        [
+          "07:00",
+          "08:00",
+          "Gym or run",
+          "habit"
+        ],
+        [
+          "09:00",
+          "17:00",
+          "Internship",
+          "fixed"
+        ],
+        [
+          "17:00",
+          "17:45",
+          "Eat before class",
+          "anchor"
+        ],
+        [
+          "18:00",
+          "21:00",
+          "GTDC class",
+          "fixed"
+        ]
+      ],
+      "3": [
+        [
+          "06:20",
+          "07:30",
+          "November Project (optional)",
+          "habit"
+        ],
+        [
+          "09:00",
+          "17:00",
+          "Internship",
+          "fixed"
+        ],
+        [
+          "17:00",
+          "17:45",
+          "Eat before class",
+          "anchor"
+        ],
+        [
+          "18:00",
+          "21:00",
+          "GTDC class",
+          "fixed"
+        ]
+      ],
+      "4": [
+        [
+          "06:15",
+          "06:30",
+          "Meditate",
+          "habit"
+        ],
+        [
+          "09:00",
+          "17:00",
+          "Internship",
+          "fixed"
+        ],
+        [
+          "17:30",
+          "17:40",
+          "Room reset",
+          "habit"
+        ],
+        [
+          "18:00",
+          "21:00",
+          "ANCHOR — one thing outside the apartment",
+          "anchor"
+        ]
+      ],
+      "5": [
+        [
+          "06:30",
+          "07:30",
+          "November Project (optional)",
+          "habit"
+        ],
+        [
+          "09:00",
+          "17:00",
+          "Internship",
+          "fixed"
+        ],
+        [
+          "18:00",
+          "23:00",
+          "Out / virtual date / guilt-free night in",
+          "habit"
+        ]
+      ],
+      "6": [
+        [
+          "09:00",
+          "10:00",
+          "Slow morning",
+          "habit"
+        ],
+        [
+          "10:00",
+          "12:00",
+          "Eastern Market",
+          "habit"
+        ],
+        [
+          "12:00",
+          "18:00",
+          "ANCHOR — explore one neighborhood",
+          "anchor"
+        ],
+        [
+          "19:00",
+          "23:00",
+          "Whatever the day became",
+          "habit"
+        ]
+      ]
+    }
+  },
+  "datedEvents": {
+    "2026-08-23": "Move-in",
+    "2026-09-19": "H Street Festival (VERIFY 2026 date) — walkable from home",
+    "2026-09-27": "Adams Morgan Day (VERIFY 2026 date)",
+    "2026-10-05": "Supreme Court term begins (first Monday in October)",
+    "2026-10-17": "Peak-foliage window opens — book Shenandoah now",
+    "2026-11-01": "Clocks change. Sunset drops to ~4:55pm. Hardest adjustment point.",
+    "2026-11-26": "Thanksgiving — decide early, do not default into being alone",
+    "2026-12-04": "Last day"
+  },
+  "setupChecklist": [
+    {
+      "task": "DC Public Library card",
+      "where": "Northeast branch, 330 7th St NE",
+      "when": "week 1",
+      "why": "free ebooks, museum passes, event access"
+    },
+    {
+      "task": "Library of Congress reader card",
+      "where": "Jefferson Building",
+      "when": "week 1",
+      "why": "access to the Main Reading Room"
+    },
+    {
+      "task": "SmarTrip (or Apple/Google Pay)",
+      "where": "any Metro station",
+      "when": "week 1",
+      "why": "rail + bus fare"
+    },
+    {
+      "task": "Decide on Metro pass vs pay-per-ride",
+      "where": "—",
+      "when": "after internship location known",
+      "why": "7-day unlimited ~$64; only wins if commuting by rail daily. Run the math against scooter use."
+    },
+    {
+      "task": "Capital Bikeshare — check GT university rate",
+      "where": "app",
+      "when": "Sept",
+      "why": "$120/yr standard, ~$25 university; dark-and-cold backup for the scooter"
+    },
+    {
+      "task": "Stack free gym trials",
+      "where": "CorePower (free week), Orangetheory (free class), solidcore (intro)",
+      "when": "Sept",
+      "why": "sample before committing to anything"
+    },
+    {
+      "task": "Kennedy Center MyTix",
+      "where": "already signed up",
+      "when": "done",
+      "why": "$15-25 tickets, ages 18-30 — now actually check for releases weekly"
+    }
+  ],
+  "careerTracker": {
+    "note": "Zoe is job-hunting for full-time defense/national-security/gov-affairs roles post-grad. This module is a lightweight CRM. Statuses suggested: researching|applied|interviewing|offer|rejected|networking. Contact statuses: to-reach|reached-out|scheduled|met|following-up.",
+    "jobOpportunities": [
+      {
+        "org": "RTX",
+        "role": "Contracts Leadership Development Program",
+        "type": "full-time",
+        "link": "",
+        "deadline": "",
+        "status": "researching",
+        "location": "Greater DC",
+        "notes": "Named target. Aligns with defense + contracts focus."
+      }
+    ],
+    "contacts": [
+      {
+        "name": "",
+        "org": "",
+        "role": "",
+        "how": "e.g. GTDC alum, event, LinkedIn",
+        "status": "to-reach",
+        "lastContact": "",
+        "next": "",
+        "notes": "Example row — clear and add real contacts."
+      }
+    ],
+    "coffeeChats": [
+      {
+        "with": "",
+        "date": "",
+        "location": "",
+        "prep": "",
+        "followUpSent": false,
+        "notes": "Log chats here; app should nudge a follow-up 2 days after if not sent."
+      }
+    ]
+  }
+}
