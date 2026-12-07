@@ -2,8 +2,9 @@
  * Capitol Girl sync.
  * Lives in your own Google Sheet (Extensions > Apps Script) and is deployed as a web app.
  * The app saves your whole plan here and reads it back on every device.
- * It also writes readable tabs (Dashboard, Goals, Daily, Money, People, Journal, Wins, Audit)
+ * It also writes readable tabs (Dashboard, Goals, Daily, Money, Spending, People, Career and more)
  * so you, and the coach, can see your progress as a normal spreadsheet.
+ * The app tells this script which tabs to write, so app updates don't require redeploying it.
  *
  * Keep the web app URL private: anyone who has it can read and change your app data.
  */
@@ -88,7 +89,14 @@ function writeChunks_(s, rev, device) {
 /* ---------- readable tabs ---------- */
 
 function writeTabs_(s) {
-  if (!s || !s.dashboard) return;
+  if (!s) return;
+  // Newer app versions describe their own tabs, so this script never needs updating again.
+  if (s.tabs && s.tabs.length) {
+    s.tabs.forEach(function (t) { table_(t.name, t.blocks || [], { widths: t.widths || [] }); });
+    order_(['Setup'].concat(s.tabs.map(function (t) { return t.name; })));
+    return;
+  }
+  if (!s.dashboard) return;
   const areas = s.areaNames || ['Appearance', 'Health and fitness', 'Career', 'Finances', 'Relationships', 'Mindset', 'Lifestyle'];
   table_('Dashboard', [{ header: ['Measure', 'Value'], rows: s.dashboard }], { widths: [280, 420] });
   table_('Goals', [{ header: ['Goal', 'Life areas', 'Progress', 'Pace', 'Tracked by the app', 'Q1 milestone', 'Q2 milestone', 'Q3 milestone', 'Q4 milestone', 'Why (your words)'], rows: s.goals, pct: [3] }], { widths: [240, 160, 80, 100, 280, 220, 220, 220, 220, 320] });

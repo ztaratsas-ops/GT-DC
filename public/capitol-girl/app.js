@@ -1,6 +1,6 @@
 'use strict';
 {
-const VERSION='2.1.0';
+const VERSION='3.0.0';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -68,20 +68,64 @@ outings:[],journal:[],
 settings:{notif:'',lastBackup:''},
 profile:'',road:[],events:[],grid:[],
 partner:{name:'',milestoneLabel:'',milestoneDate:'',rhythmUntil:''},
+ifthen:[
+{id:'it1',ctx:'night',when:"It's 10pm and I'm in bed on my phone",then:'The phone goes on the kitchen counter and I pick up my book',used:0},
+{id:'it2',ctx:'weekend',when:"It's noon on a weekend and I haven't left",then:'I walk to the nearest free museum or coffee shop, no plan needed',used:0},
+{id:'it3',ctx:'any',when:"I've been scrolling for 15 minutes",then:"I stand up, drink water, and do one thing on today's docket",used:0},
+{id:'it4',ctx:'evening',when:'I get home from work and want to lie down',then:'Shoes stay on. A 10 minute walk first, then rest',used:0},
+{id:'it5',ctx:'any',when:"I'm comparing myself to someone online",then:'I close the app and write down one win from this week',used:0},
+{id:'it6',ctx:'any',when:"I'm about to say yes to something I don't want",then:'I say "let me check and get back to you"',used:0},
+{id:'it7',ctx:'evening',when:'I reach for candy or chips out of boredom',then:'Glass of water, wait 10 minutes. Still want it? Have a planned treat',used:0}],
+contacts:[],invites:[],spend:[],repayStart:'',
+setup:[
+['Find the exact first payment date for each loan','Check your servicer\'s site, then set it in the countdown.'],
+['Turn on autopay','Federal servicers usually take 0.25% off your interest rate for it.'],
+['Run the Loan Simulator on studentaid.gov','See your repayment plan options before the first bill shows up.'],
+['Enroll in health insurance at work','New-hire windows are usually about 30 days. Ask HR for your deadline.'],
+['Check for a retirement match','If there is one, put in at least enough to get all of it. Skipping it leaves free money behind.'],
+['Name your beneficiaries','Retirement account and any life insurance through work.'],
+['Split your direct deposit','Send a set amount straight to savings so you never see it.'],
+['Open a high-yield savings account for the emergency fund',''],
+['Get renters insurance','Often required by the lease, and usually cheap.'],
+['Fill out your W-4 and state withholding','Use the state where you actually live. DC and Virginia withhold differently.'],
+['Update your address everywhere','Bank, loan servicer, voter registration, work, subscriptions.'],
+['Switch your license or ID to where you live now','Look up your new DMV\'s deadline for new residents.'],
+['Pull your free credit reports','annualcreditreport.com is the official free site.'],
+['Freeze your credit at all three bureaus','Free, and it stops anyone opening accounts in your name.'],
+['Cancel subscriptions you don\'t use','']].map(([t,sub],i)=>({id:'su'+i,t,sub,done:false})),
+career:{start:'2027-01-06',
+plan:[[30,'Learn everyone\'s name and what they own'],[30,'Ask your manager: what does great look like at 90 days?'],[30,'Learn the issues the org works on, cold'],[30,'Pick a log-off time and keep it'],[30,'Start logging work wins from week one'],
+[60,'Own one recurring task completely'],[60,'Coffee with someone outside your team'],[60,'Learn how events and budgets get approved'],[60,'Find one thing that annoys everyone and quietly fix it'],
+[90,'Ask your manager for direct feedback'],[90,'Write your 3 biggest wins with numbers'],[90,'Propose one improvement'],[90,'Check the 90-day definition of great: did you hit it?']].map(([ph,t],i)=>({id:'jp'+i,ph,t,done:false})),
+skills:['Two writing samples you would send with an application','One data skill: Excel pivots and charts, or Python basics','A list of 15 target employers','6 informational interviews','Resume updated every quarter','LinkedIn updated with the new role','5 analysts or newsletters in your field you read weekly','Know how security clearances work and which roles need one'].map((t,i)=>({id:'sk'+i,t,done:false})),
+chats:[]},
+meals:[
+['Sticky chicken rice bowls',['chicken thighs','jasmine rice','soy sauce','honey','garlic','broccoli']],
+['Sheet pan chicken and potatoes',['chicken thighs','baby potatoes','olive oil','lemon','green beans']],
+['Teriyaki chicken stir fry',['chicken thighs','frozen stir fry vegetables','teriyaki sauce','jasmine rice']],
+['Chicken burrito bowls',['chicken thighs','jasmine rice','black beans','corn','salsa','shredded cheese']],
+['Pasta with meat sauce',['pasta','ground turkey','marinara','parmesan','salad greens']],
+['Greek chicken pitas',['chicken thighs','pita','cucumber','tomato','tzatziki']],
+['Egg fried rice',['jasmine rice','eggs','frozen peas and carrots','soy sauce','green onions']],
+['Breakfast for dinner',['eggs','bread','bacon','fruit']]].map(([n,ing],i)=>({id:'ml'+i,n,ing,link:''})),
+mealWeek:{},grocery:{},
+admin:[['Lease ends or renews',12],['Renters insurance renews',12],['Dentist cleaning',6],['Annual physical',12],['Eye exam',12],['File taxes',12,'2027-04-15'],['Work benefits open enrollment',12],['Check passport expiration',0]].map(([t,every,date],i)=>({id:'ad'+i,t,every,date:date||'',done:false})),
+books:[],
+capsule:{text:'',written:'',opens:'2027-12-18'},
 tomb:{}};
 // Personal plan data is not in this public file. It lives in Zoe's private Google Sheet and arrives through sync.
 
 const rules=()=>`Be my coach for my 2027 "${S.era.name}" plan. Style: tough coach. Direct, honest, short sentences. Hold me to what I said I wanted. Call out avoidance, excuses and vague answers, and push for specifics with dates. Be clearly on my side, never mean or shaming. Casual and real, no corporate phrasing, no emojis, never use em dashes. Keep it under about 200 words unless I ask for more. Concrete next steps beat pep talk. Think in three horizons: today, this year, and the next 2 to 5 years. If I describe something heavier than a rut, drop the tough act and point me to a real person or 988.`+(S.profile?'\n\n'+S.profile:'');
 
 const LK='cg2-state';
-let S=structuredClone(DEF),tab='today',gseg='map',lseg='money',editHabits=false,lastFlow=null;
-function normalize(d){const o=Object.assign(structuredClone(DEF),d||{});o.settings=Object.assign({},DEF.settings,o.settings||{});o.lists=Object.assign({},DEF.lists,o.lists||{});o.partner=Object.assign({},DEF.partner,o.partner||{});o.brock=Object.assign({visits:[],weeks:{}},o.brock||{});o.tomb=o.tomb||{};o.budget=Object.assign({},DEF.budget,o.budget||{});return o;}
+let S=structuredClone(DEF),tab='today',gseg='map',lseg='people',editHabits=false,lastFlow=null;
+function normalize(d){const o=Object.assign(structuredClone(DEF),d||{});o.settings=Object.assign({},DEF.settings,o.settings||{});o.lists=Object.assign({},DEF.lists,o.lists||{});o.partner=Object.assign({},DEF.partner,o.partner||{});o.brock=Object.assign({visits:[],weeks:{}},o.brock||{});o.tomb=o.tomb||{};o.budget=Object.assign({},DEF.budget,o.budget||{});o.career=Object.assign(structuredClone(DEF.career),o.career||{});o.capsule=Object.assign({},DEF.capsule,o.capsule||{});o.mealWeek=o.mealWeek||{};o.grocery=o.grocery||{};return o;}
 function load(){try{const s=localStorage.getItem(LK);if(s)S=normalize(JSON.parse(s));}catch(e){}if(!S.started)S.started=today();}
 let saveT=null;
 function persist(){try{localStorage.setItem(LK,JSON.stringify(S));}catch(e){toast('Could not save. Is storage full?');}clearTimeout(saveT);saveT=setTimeout(writeDigest,800);}
 function save(){persist();markDirty();}
 const tombstone=id=>{S.tomb[id]=Date.now();};
-try{const h=location.hash.slice(1);if(['today','goals','life','coach'].includes(h))tab=h;}catch(e){}
+try{const h=location.hash.slice(1);if(['today','goals','money','life','coach'].includes(h))tab=h;}catch(e){}
 
 /* ---------- derived numbers ---------- */
 const day=k=>{const r=S.days[k]||(S.days[k]={d:[],x:[]});if(!r.x)r.x=[];if(!r.d)r.d=[];return r;};
@@ -116,20 +160,21 @@ function tasksFor(k){const d=fromKey(k),dow=d.getDay(),dm=d.getDate(),m=d.getMon
 const mmdd=k.slice(5);
 if(dow===0){out.push({k:'sunreset',t:'Sunday reset check-in',sub:'Plan the week, own the last one',tag:'Coach',act:'flow',id:'weekly'});out.push({k:'tidy',t:'Tidy room and laundry'});
 if(Math.floor(diff('2027-01-03',k)/7)%2===0)out.push({k:'bedding',t:'Fresh bedding',sub:'Every other Sunday'});out.push({k:'nails',t:'Nails'});}
-if(dm===1){out.push({k:'loanday',t:'Log loan balances and check the budget',tag:'Money',act:'life',id:'money'});out.push({k:'monthly',t:'Monthly reflection and audit re-score',tag:'Coach',act:'flow',id:'monthly'});out.push({k:'backup',t:'Back up your app data',sub:'One tap in Coach, Settings',act:'backup'});}
+if(dm===1){out.push({k:'loanday',t:'Log loan balances and check the budget',tag:'Money',act:'money',id:'loans'});out.push({k:'monthly',t:'Monthly reflection and audit re-score',tag:'Coach',act:'flow',id:'monthly'});out.push({k:'backup',t:'Back up your app data',sub:'One tap in Coach, Settings',act:'backup'});}
 if(m%3===0&&dm<=3&&k>='2027-01-01')out.push({k:'quarterly',t:'Quarterly era review',tag:'Coach',act:'flow',id:'quarterly',red:1});
 if(m%3===2&&dm>=24&&k<'2028-01-01'){const q=Math.floor(m/3)+1;const left=S.goals.filter(g=>!g.ms[q-1].done).length;if(left)out.push({k:'msq',t:`Q${q} milestones: ${left} still open`,sub:'Finish strong or decide to move them',tag:'Goals',act:'goals',id:'map',red:1});}
 if((dow===6&&dm<=7)||(dow===0&&dm>=2&&dm<=8))out.push({k:'nospend',t:'No-spend weekend',tag:'Money'});
 if(partner()&&[4,5,6,0].includes(dow)&&(!S.brock.weeks[wk]||(isToday&&(peek(k).x||[]).includes('brock')))){out.push({k:'brock',t:`${partner()}: ${isSerious(wk)?'serious':'casual'} date this week`,sub:isSerious(wk)?'Planned, on the calendar, show up like it matters':'Low key: watch something or call while you cook',tag:'Date',special:'brock'});}
 S.people.forEach(p=>{if(!p.bday)return;if(p.bday===mmdd)out.push({k:'bday:'+p.id,t:`${p.n}'s birthday today`,tag:'People',red:1});else if(addDays(k,3).slice(5)===p.bday)out.push({k:'bday3:'+p.id,t:`${p.n}'s birthday in 3 days`,sub:'Card, text, or gift',tag:'People'});});
-S.wish.forEach(w=>{const unlock=addDays(w.added,30);if(unlock===k||(isToday&&unlock<k))out.push({k:'wish:'+w.id,t:`Decide on ${w.n}`,sub:'30 days are up. Still want it?',tag:'Money',act:'life',id:'money'});});
+S.wish.forEach(w=>{const unlock=addDays(w.added,30);if(unlock===k||(isToday&&unlock<k))out.push({k:'wish:'+w.id,t:`Decide on ${w.n}`,sub:'30 days are up. Still want it?',tag:'Money',act:'money',id:'loans'});});
 if(k<'2027-01-01'){const r=S.reset.find(x=>!x.done);if(r)out.push({k:'pre',t:'Pre-season: knock out one reset item',sub:`Next up: ${r.t}`,tag:'Home',act:'life',id:'home'});}
 if(isToday){const dk=(peek(k).x||[]).find(x=>x.startsWith('friend:'));const dp=dk&&S.people.find(p=>'friend:'+p.id===dk);const f=dp?{p:dp}:friendsDue()[0];if(f)out.push({k:'friend:'+f.p.id,t:`Reach out to ${f.p.n}`,sub:dp?'Done today':f.p.last?`Last time: ${fmt(f.p.last)}`:'Not logged yet',tag:'People',special:'friend',pid:f.p.id});
 if((dow===5||dow===6)&&!S.outings.some(o=>o.date>=wk))out.push({k:'out',t:'Get out of the room this weekend',sub:'Pick one from your ideas list',tag:'Life',act:'life',id:'people'});
 const bi=out.findIndex(x=>x.k==='backup');if(bi>=0&&S.settings.lastBackup&&diff(S.settings.lastBackup,k)<5&&!peek(k).x.includes('backup'))out.splice(bi,1);}
+moreTasks(k,out,{dow,dm,isToday});
 return out;}
 
-function toggleTask(t){const k=today(),r=day(k),i=r.x.indexOf(t.k);if(i<0){r.x.push(t.k);if(t.special==='brock')S.brock.weeks[weekStart(new Date())]=true;if(t.special==='friend'){const p=S.people.find(x=>x.id===t.pid);if(p)p.last=k;}}else{r.x.splice(i,1);if(t.special==='brock')S.brock.weeks[weekStart(new Date())]=false;}save();render();}
+function toggleTask(t){const k=today(),r=day(k),i=r.x.indexOf(t.k);if(i<0){r.x.push(t.k);if(t.fn)t.fn();if(t.special==='brock')S.brock.weeks[weekStart(new Date())]=true;if(t.special==='friend'){const p=S.people.find(x=>x.id===t.pid);if(p)p.last=k;}}else{r.x.splice(i,1);if(t.undo)t.undo();if(t.special==='brock')S.brock.weeks[weekStart(new Date())]=false;}save();render();}
 
 /* ---------- background digest for reminders ---------- */
 async function writeDigest(){if(!('caches' in window))return;try{const t=today(),dates={};for(let i=0;i<7;i++){const k=addDays(t,i);dates[k]=tasksFor(k).map(x=>x.t);}
@@ -151,7 +196,7 @@ const line=tk<'2027-01-01'?`Session opens January 1. ${diff(tk,'2027-01-01')} da
 return h+`<div class="stats"><div><b>${done}/${hab+ts.length}</b><span>on today's docket</span></div><div><b>${streak()}</b><span>day streak</span></div><div><b>${S.wins.length}</b><span>wins logged</span></div></div><div class="yg" role="img" aria-label="2027 calendar of daily non-negotiables">${c}</div><p class="yl"><span>${line}</span><span class="key"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> all done</span></p>`;}
 
 function vToday(){const tk=today(),r=peek(tk),ts=tasksFor(tk);
-let h=`<section class="blk"><div class="hd"><h2>The docket</h2><span class="ct">${fmt(tk)}</span></div><h3>Non-negotiables</h3><div class="checks">`;
+let h=moodCard()+`<section class="blk"><div class="hd"><h2>The docket</h2><span class="ct">${fmt(tk)}</span></div><h3>Non-negotiables</h3><div class="checks">`;
 S.nonneg.forEach(x=>{const on=(r.d||[]).includes(x.id);h+=`<button class="chk${on?' on':''}" data-a="nn" data-id="${esc(x.id)}" aria-pressed="${on}"><span class="box"></span><span class="tx">${esc(x.t)}</span></button>`;});
 h+=`</div>`;
 if(ts.length){h+=`<h3>Also on the docket</h3><div class="checks">`;ts.forEach((t,i)=>{const on=(r.x||[]).includes(t.k);h+=`<button class="chk${on?' on':''}" data-a="task" data-i="${i}" aria-pressed="${on}"><span class="box"></span><span class="tx">${esc(t.t)}${t.sub?`<small>${esc(t.sub)}</small>`:''}</span>${t.tag?`<span class="tag${t.red?' red':''}">${esc(t.tag)}</span>`:''}</button>`;if(t.act&&!on)h+=`<button class="link" data-a="go" data-i="${i}" style="padding:0 0 6px 46px;text-align:left">Open ${esc(t.act==='flow'?'the check-in':t.act==='backup'?'backup':t.act==='goals'?'goals':t.id)}</button>`;});h+=`</div>`;}
@@ -159,6 +204,7 @@ h+=`</section>`;
 h+=`<section class="blk rut"><div><h2>Rotting?</h2><p>Scrolling, in bed, skipping errands. Tap before it eats the night.</p></div><button class="btn red" data-a="rut">Get me out</button></section>`;
 const tw=S.wins.filter(w=>w.date===tk);
 h+=`<section class="blk"><div class="hd"><h2>Done list</h2><span class="ct">${S.wins.length} this year</span></div><p class="mute small">Wins, big or small. Work wins build your bonus case.</p><form class="add" id="winadd"><input id="winin" placeholder="What did you get done?" autocomplete="off"><select id="winarea" style="max-width:6.5em;padding-inline:8px"><option value="career">Work</option><option value="life">Life</option></select><button class="btn sm">Log</button></form>${tw.map(w=>`<div class="fr"><span>${esc(w.t)}<small>${w.area==='career'?'Work win':'Life win'}</small></span><button class="rm" data-a="winrm" data-id="${w.id}" aria-label="Remove">×</button></div>`).join('')}</section>`;
+h+=spendCard();
 const qi=QBANK[dayOfYear()%QBANK.length];const a=S.journal.find(e=>e.type==='daily'&&e.date===tk);
 h+=`<section class="blk"><h2>Today's question</h2><p class="qq">${esc(qi)}</p>${a?`<p class="ans">${esc(a.qa[0][1])}</p><p class="note">Saved to the record.</p>`:`<textarea id="dq" rows="3" placeholder="Be honest. Nobody else reads this."></textarea><div class="row"><button class="btn" data-a="savedq">Save to the record</button></div>`}</section>`;
 let up='';for(let i=1;i<=7;i++){const k=addDays(tk,i);const t=tasksFor(k).filter(x=>!x.k.startsWith('brock'));if(t.length)up+=`<div class="fr"><span><b>${fromKey(k).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</b><small>${t.map(x=>esc(x.t)).join(', ')}</small></span></div>`;}
@@ -168,7 +214,7 @@ return h;}
 function listEd(k,title){const a=S.lists[k]||[];return `<div class="le"><h3>${esc(title)}</h3><ul>${a.map((t,i)=>`<li><span>${esc(t)}</span><button class="rm" data-a="lrm" data-k="${k}" data-i="${i}" aria-label="Remove">×</button></li>`).join('')}</ul><form class="add" data-k="${k}"><input id="add-${k}" placeholder="Add one" autocomplete="off"><button class="btn sm">Add</button></form></div>`;}
 const segBar=(cur,items,act)=>`<nav class="seg">${items.map(([k,l])=>`<button data-a="${act}" data-id="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</nav>`;
 
-function vGoals(){let h=segBar(gseg,[['map','Goal map'],['score','Scoreboard'],['time','Timeline'],['vision','Vision'],['side','Side quests']],'gseg');
+function vGoals(){let h=segBar(gseg,[['map','Goal map'],['score','Scoreboard'],['time','Timeline'],['career','Career'],['vision','Vision'],['side','Side quests']],'gseg');
 const cq=quarter().q;
 if(gseg==='map'){if(!S.goals.length)h+=emptyPlan();S.goals.forEach((g,gi)=>{const st=gstat(g);const hr=g.habits.length?habitRate(g.habits,7):null;
 h+=`<section class="blk goal">${ring(st.p)}<div><h2>${esc(g.title)}</h2><div class="meta">${g.areas.map(a=>`<span class="tag">${esc(AREA_NAME[a])}</span>`).join('')}<span class="pace ${st.ok===null?'':st.ok?'ok':'bad'}">${st.ok===null?'Pre-season':st.ok?'On track':'Behind pace'}</span></div><p class="why">${esc(g.why)}</p><p class="small"><b>${esc(st.m.l)}</b>${hr!==null?`. This week: ${pc(hr)}.`:''}</p><div class="pips">${g.ms.map((m,i)=>`<button class="pip${m.done?' on':''}${cq===i+1?' now':''}" data-a="ms" data-g="${gi}" data-i="${i}" aria-pressed="${m.done}"><b>Q${i+1}${m.done?', done':''}</b>${esc(m.t)}</button>`).join('')}</div></div></section>`;});
@@ -183,6 +229,7 @@ h+=`<section class="blk"><h2>The 2027 session</h2><p class="mute small">Red dots
 for(let m=0;m<12;m++){if(m%3===0){const Q=QUARTERS[m/3];h+=`<p class="qband">Q${Q.q}: ${esc(Q.theme)} <span>${Q.months}</span></p>`;}
 const items=[];(S.events||[]).filter(f=>f.m===m).forEach(f=>items.push(`<li>${esc(f.t)}</li>`));
 S.brock.visits.forEach((v,i)=>{if(v.date&&v.date.startsWith('2027-'+pad(m+1)))items.push(`<li class="${v.done?'done':''}">${fmt(v.date)}: ${esc(partner()||'Partner')} visit ${i+1}</li>`);});
+S.admin.forEach(a=>{if(a.date&&a.date.startsWith('2027-'+pad(m+1)))items.push(`<li>${fmt(a.date)}: ${esc(a.t)}</li>`);});if(S.repayStart&&S.repayStart.startsWith('2027-'+pad(m+1)))items.push(`<li class="ms">${fmt(S.repayStart)}: loan payments start</li>`);
 S.people.forEach(p=>{if(p.bday&&+p.bday.slice(0,2)===m+1)items.push(`<li>${esc(p.n)}'s birthday, ${MONTHS[m].slice(0,3)} ${+p.bday.slice(3)}</li>`);});
 if(m%3===2){const q=m/3|0;S.goals.forEach(g=>{const x=g.ms[q];items.push(`<li class="ms${x.done?' done':''}">${esc(x.t)}</li>`);});}
 h+=`<div class="tm${m===cm?' now':''}"><span class="m">${MONTHS[m].slice(0,3)}</span><ul>${items.join('')||'<li class="mute">Room to breathe</li>'}</ul></div>`;}
@@ -193,9 +240,10 @@ h+=`<section class="blk"><h2>One goal, 64 habits</h2><p class="mute small">The c
 if(gseg==='side'){const done=S.side.filter(g=>g.n?g.k>=g.n:g.done).length;h+=`<section class="blk"><div class="hd"><h2>Side quests</h2><span class="ct">${done} of ${S.side.length}</span></div><p class="mute small">The tiny goals that don't need a whole ring.</p>`;
 ['Mind','Body','Money','People','Life'].forEach(c=>{const list=S.side.filter(g=>g.c===c);if(!list.length)return;h+=`<h3>${c}</h3>`;list.forEach(g=>{h+=g.n?`<div class="gl"><span>${esc(g.t)}</span><span class="cnt"><button data-a="gm" data-id="${g.id}" aria-label="Minus one">−</button><b>${g.k}/${g.n}</b><button data-a="gp" data-id="${g.id}" aria-label="Plus one">+</button></span></div>`:`<div class="gl"><button class="chk${g.done?' on':''}" data-a="side" data-id="${g.id}"><span class="box"></span><span class="tx">${esc(g.t)}</span></button></div>`;});});
 h+=`</section>`;}
+if(gseg==='career')h+=vCareer();
 return h;}
 
-function vLife(){let h=segBar(lseg,[['money','Money'],['people','People'],['home','Home and standards']],'lseg');
+function lifeParts(lseg){let h='';
 if(lseg==='money'&&!S.loans.length)h+=emptyPlan();
 if(lseg==='money'&&S.loans.length){const L=S.loans,t=target(),total=L.reduce((s,l)=>s+l.bal,0),daily=L.reduce((s,l)=>s+l.bal*l.rate/36500,0);
 const need=pmt(t.bal,t.rate,12),plan=num(S.budget.plan)||0,mo=plan?nper(t.bal,t.rate,plan):0,hi=L.every(l=>l.rate<=t.rate);const tp=t.start?Math.max(0,Math.min(1,(t.start-t.bal)/t.start)):0;
@@ -232,7 +280,7 @@ h+=`<section class="blk rules"><h2>Consumption rules</h2><p class="mute small">T
 h+=`<section class="blk rules"><h2>Routines</h2><p class="mute small">These show up on your docket automatically.</p><div class="two"><div><h3>Every Sunday</h3><ul><li>Sunday reset check-in</li><li>Tidy room and laundry</li><li>Fresh bedding every other Sunday</li><li>Nails</li></ul></div><div><h3>Every month</h3><ul><li>1st: loan balances, budget, monthly reflection, backup</li><li>First weekend: no-spend weekend</li><li>One new place, one friend date, one solo date</li><li>Quarter starts: era review</li></ul></div></div></section>`;}
 return h;}
 
-function vCoach(){const dueF=k=>{const t=today(),d=new Date(),dow=d.getDay(),dm=d.getDate(),m=d.getMonth();const l=S.journal.find(e=>e.type===k);const since=l?diff(l.date,t):999;if(k==='weekly')return(dow===0||dow===6||dow===1)&&since>=5;if(k==='monthly')return(dm>=27||dm<=3)&&since>=20;if(k==='quarterly')return((m%3===2&&dm>=20)||(m%3===0&&dm<=7))&&since>=60;return false;};
+function coachOld(){const dueF=k=>{const t=today(),d=new Date(),dow=d.getDay(),dm=d.getDate(),m=d.getMonth();const l=S.journal.find(e=>e.type===k);const since=l?diff(l.date,t):999;if(k==='weekly')return(dow===0||dow===6||dow===1)&&since>=5;if(k==='monthly')return(dm>=27||dm<=3)&&since>=20;if(k==='quarterly')return((m%3===2&&dm>=20)||(m%3===0&&dm<=7))&&since>=60;return false;};
 let h=`<section class="blk"><h2>Check-ins</h2><p class="mute small">Answer here. Then send it to Claude for the tough-coach read, and paste the reply back to keep it.</p><div class="flows">${Object.entries(FLOWS).map(([k,f])=>`<button data-a="flow" data-id="${k}">${dueF(k)?'<span class="pill">Due</span>':''}<b>${f.title}</b><span>${f.sub}</span></button>`).join('')}</div></section>`;
 h+=`<section class="blk"><h2>Ask the coach</h2><p class="mute small">Opens Claude with your whole plan and this week's numbers already loaded.</p><textarea id="askin" rows="3" placeholder="What's going on?"></textarea><div class="row"><button class="btn navy" data-a="ask">Open in Claude</button></div></section>`;
 const rec=S.journal.slice().sort((a,b)=>b.ts-a.ts);
@@ -249,7 +297,7 @@ ${vSync()}<h3>What the coach knows about you</h3><p class="small mute">Sent alon
 return h;}
 
 function emptyPlan(){return `<section class="blk"><h2>Your plan isn't loaded yet</h2><p>Your goals, money, and people live in your private Google Sheet. Connect this device to load them.</p><div class="row"><button class="btn navy" data-a="tab" data-id="coach">Go to sync settings</button></div></section>`;}
-const VIEWS={today:vToday,goals:vGoals,life:vLife,coach:vCoach};
+const VIEWS={today:vToday,goals:vGoals,money:vMoney,life:vLife,coach:vCoach};
 function render(){const keep={};document.querySelectorAll('#main textarea[id],#main input[id]').forEach(el=>{if(!el.dataset.f&&el.type!=='range'&&el.type!=='file')keep[el.id]=el.value;});const fid=document.activeElement&&document.activeElement.id;
 $('#top').innerHTML=vTop();$('#main').innerHTML=VIEWS[tab]();
 for(const id in keep){const el=document.getElementById(id);if(el&&keep[id])el.value=keep[id];}
@@ -277,7 +325,7 @@ Friends overdue: ${friendsDue().map(x=>x.p.n).join(', ')||'none'}
 ${partner()||'Partner'}: ${isSerious(wk)?'serious':'casual'} date week, ${S.brock.weeks[wk]?'done':'not done yet'}. Visits: ${S.brock.visits.map(v=>(v.date||'no date')+(v.done?' (done)':'')).join(', ')}
 Loans: ${S.loans.map(l=>`${l.n} ${money(l.bal)} at ${l.rate}%`).join('; ')}. Planned monthly payment: ${S.budget.plan||'not set'}
 Savings: ${S.funds.map(f=>`${f.n} ${money0(f.saved)}${f.goal?' of '+money0(f.goal):''}`).join('; ')}
-Take-home: ${S.budget.takeHome||'not set'}, rent: ${S.budget.rent||'not set'}`;}
+Take-home: ${S.budget.takeHome||'not set'}, rent: ${S.budget.rent||'not set'}`+moreContext();}
 const claudeUrl=t=>'https://claude.ai/new?q='+encodeURIComponent(t);
 function openClaude(t){const u=claudeUrl(t);const w=window.open(u,'_blank','noopener');if(!w)location.href=u;}
 function flowPrompt(e){const f=FLOWS[e.type];return rules()+'\n\n'+context()+`\n\nI just finished my ${f.title}. My answers:\n`+e.qa.map(([q,a])=>`Q: ${q}\nA: ${a||'(skipped)'}`).join('\n\n')+(e.audit?'\nNew audit scores: '+AREAS.map(([k,l])=>l+' '+e.audit[k]).join(', '):'')+`\n\nCoach me: a blunt two-sentence read of where I am, the one thing I'm avoiding or rationalizing (quote me), three specific commitments for the next ${f.horizon} with days or dates, and one question to sit with.`;}
@@ -294,7 +342,7 @@ S.journal.push(e);const r=day(today());const map={weekly:'sunreset',monthly:'mon
 openCoachSheet(e,'Saved to the record. Now get the coach\'s read.');}
 function openCoachSheet(e,lead){openSheet(`<h2>${esc((FLOWS[e.type]||{}).title||'Coach')}</h2><p class="mute">${esc(lead)}</p><ol class="steps"><li>Tap the button. Claude opens with your answers and your numbers loaded.</li><li>Send it and read the coach's reply.</li><li>Copy the reply, come back, paste it below to keep it.</li></ol><div class="row"><button class="btn navy" data-a="recoach" data-id="${e.id}">Get coached in Claude</button></div><label class="fq"><span>Paste the coach's reply</span><textarea id="replyin" rows="6">${esc(e.reply||'')}</textarea></label><div class="row"><button class="btn" data-a="savereply" data-id="${e.id}">Save reply</button></div>`);}
 
-function openRut(){openSheet(`<h2>Get out. Now.</h2><p class="mute">Don't think. Just do the next line.</p><ol class="steps"><li>Phone goes across the room, face down. Right now.</li><li>Feet on the floor. Stand up.</li><li>Drink a glass of water. Open the blinds.</li><li>Pick one: shower, one errand, or a 10 minute walk.</li><li>Text one person something real.</li></ol><div class="row"><button class="btn red" data-a="rutdone">I'm up</button></div><p class="note">Pressing this gets logged, quietly. The coach sees how often.</p>`);}
+function openRut(){const pl=matchPlans()[0];openSheet(`<h2>Get out. Now.</h2>${pl?`<div class="plan"><b>Your plan for right now</b>If ${esc(lc1(pl.when))}, then ${esc(lc1(pl.then))}.<div class="row"><button class="btn sm navy" data-a="itused" data-id="${pl.id}">Doing it</button></div></div>`:''}<p class="mute">Or don't think. Just do the next line.</p><ol class="steps"><li>Phone goes across the room, face down. Right now.</li><li>Feet on the floor. Stand up.</li><li>Drink a glass of water. Open the blinds.</li><li>Pick one: shower, one errand, or a 10 minute walk.</li><li>Text one person something real.</li></ol><div class="row"><button class="btn red" data-a="rutdone">I'm up</button></div><p class="note">Pressing this gets logged, quietly. The coach sees how often.</p>`);}
 
 /* ---------- reminders, backup ---------- */
 async function enableNotif(){if(!('Notification' in window)||!('serviceWorker' in navigator)){toast('This browser can\'t send reminders.');return;}
@@ -315,7 +363,7 @@ case 'gseg':gseg=id;render();break;
 case 'lseg':lseg=id;render();break;
 case 'nn':{const r=day(tk),i=r.d.indexOf(id);if(i<0)r.d.push(id);else r.d.splice(i,1);save();render();if(habitFrac(tk)>=1&&i<0)toast('Perfect day. That\'s the standard.');break;}
 case 'task':{const t=tasksFor(tk)[Number(b.dataset.i)];if(t)toggleTask(t);break;}
-case 'go':{const t=tasksFor(tk)[Number(b.dataset.i)];if(!t)break;if(t.act==='flow')openFlow(t.id);else if(t.act==='life'){tab='life';lseg=t.id;render();window.scrollTo(0,0);}else if(t.act==='goals'){tab='goals';gseg=t.id;render();window.scrollTo(0,0);}else if(t.act==='backup')backup();break;}
+case 'go':{const t=tasksFor(tk)[Number(b.dataset.i)];if(!t)break;if(t.act==='flow')openFlow(t.id);else if(t.act==='money'){tab='money';mseg=t.id||'loans';render();window.scrollTo(0,0);}else if(t.act==='coach'){tab='coach';cseg=t.id||'checkins';render();window.scrollTo(0,0);}else if(t.act==='life'){tab='life';lseg=t.id;render();window.scrollTo(0,0);}else if(t.act==='goals'){tab='goals';gseg=t.id;render();window.scrollTo(0,0);}else if(t.act==='backup')backup();break;}
 case 'rut':openRut();break;
 case 'rutdone':day(tk).rut=1;save();closeSheet();render();toast('Good. Now the next line on the list.');break;
 case 'winrm':tombstone(id);S.wins=S.wins.filter(w=>w.id!==id);save();render();break;
@@ -359,6 +407,7 @@ else if(f==='plan'||f==='takeHome'||f==='rent')S.budget[f]=v.replace(/[$,\s]/g,'
 else if(f==='fgoal'){const x=S.funds.find(z=>z.id===t.dataset.id);x.goal=num(v)||0;}
 else if(f==='vdate')S.brock.visits[Number(t.dataset.i)].date=v;
 else if(f==='profile')S.profile=t.value;
+else moreField(f,t,v);
 save();render();});
 document.addEventListener('submit',ev=>{ev.preventDefault();const fm=ev.target,tk=today();
 if(fm.dataset.k){const inp=fm.querySelector('input'),v=inp.value.trim();if(!v)return;inp.value='';(S.lists[fm.dataset.k]=S.lists[fm.dataset.k]||[]).push(v);}
@@ -374,6 +423,242 @@ let lastDay=today();document.addEventListener('visibilitychange',()=>{if(documen
 window.addEventListener('online',()=>syncNow());
 setInterval(()=>{if(document.visibilityState==='visible')syncNow();},5*60*1000);
 
+
+
+/* ---------- expansion: mood, if-then plans, new people, spending, money setup, career, food, admin, reading, time capsule ---------- */
+let mseg='loans',cseg='checkins',smon=0,capDraft='';
+const lc1=s=>String(s||'').charAt(0).toLowerCase()+String(s||'').slice(1);
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+const longDate=k=>fromKey(k).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+const MOODS=[[1,'Rough'],[2,'Low'],[3,'Okay'],[4,'Good'],[5,'Great']];
+const TAGS=[['need','Need'],['want','Want'],['joy','Joy']];
+const CATS=['Groceries','Eating out','Coffee','Transit','Shopping','Beauty','Fun','Home','Travel','Gifts','Bills','Other'];
+const STAGES=[['met','Met'],['followed','Followed up'],['hung','Hung out'],['friend','Friend']];
+const CTX=[['any','Any time'],['night','Late night'],['evening','Evening'],['weekend','Weekend daytime']];
+const AISLES=[['Produce',/broccoli|potato|lemon|lime|bean sprout|green bean|cucumber|tomato|fruit|onion|garlic|salad|greens|lettuce|spinach|pepper|avocado|carrot|banana|apple|berr|herb|cilantro|ginger|mushroom/],['Meat',/chicken|turkey|beef|pork|bacon|sausage|steak|shrimp/],['Dairy and eggs',/cheese|egg|milk|butter|yogurt|cream|tzatziki|parmesan/],['Frozen',/frozen/],['Bread',/bread|pita|tortilla|bun|bagel/],['Pantry',/./]];
+const aisleOf=i=>AISLES.find(([,re])=>re.test(i.toLowerCase()))[0];
+
+/* mood */
+function dayMood(k){const r=S.days[k];if(!r)return 0;return r.pm&&r.am?(r.pm+r.am)/2:(r.pm||r.am||0);}
+function lowStreak(){let n=0,k=today();if(!dayMood(k))k=addDays(k,-1);while(dayMood(k)&&dayMood(k)<=2){n++;k=addDays(k,-1);}return n;}
+function moodCard(){const r=peek(today());
+const row=(f,label)=>`<div class="mood"><span>${label}</span><div class="mrow" role="group" aria-label="${label}">${MOODS.map(([v,l])=>`<button class="mb${r[f]===v?' on':''}" data-a="mood" data-k="${f}" data-v="${v}" aria-pressed="${r[f]===v}"><b>${v}</b><small>${l}</small></button>`).join('')}</div></div>`;
+let h='';const low=lowStreak();
+if(low>=3)h+=`<section class="blk rut"><div><h2>${low} low days in a row</h2><p>Time to break the pattern. Text someone you trust today and get outside for 10 minutes. If this feels heavier than a rut, talk to a real person, or call or text 988.</p></div></section>`;
+return h+`<section class="blk"><div class="hd"><h2>Check in</h2><span class="ct">two taps</span></div>${row('am','Morning energy')}${row('pm','Evening mood')}</section>`;}
+function patterns(){const days=Object.keys(S.days).filter(k=>dayMood(k)&&k<=today());const res=[];if(days.length<7)return{n:days.length,items:res};
+const test=(label,fn)=>{const yes=days.filter(fn),no=days.filter(k=>!fn(k));if(yes.length<3||no.length<3)return;const a=avg(yes.map(dayMood)),b=avg(no.map(dayMood));res.push({label,a,b,d:a-b});};
+S.nonneg.forEach(h=>test(h.t,k=>(S.days[k].d||[]).includes(h.id)));
+test('Got out of the room (logged an outing)',k=>S.outings.some(o=>o.date===k));
+test('Logged a win',k=>S.wins.some(w=>w.date===k));
+test('Pressed the rut button',k=>!!S.days[k].rut);
+test('Spent money on wants',k=>S.spend.some(x=>x.date===k&&x.tag==='want'));
+test('Talked to someone new or followed up',k=>S.contacts.some(c=>c.met===k||c.last===k));
+res.sort((x,y)=>Math.abs(y.d)-Math.abs(x.d));return{n:days.length,items:res};}
+function vPatterns(){const tk=today();let bars='';for(let i=13;i>=0;i--){const k=addDays(tk,-i),m=dayMood(k);bars+=`<i class="${m?'':'e'}" style="height:${m?m*20:6}%" title="${fmt(k)}: ${m?m.toFixed(1):'no check-in'}"></i>`;}
+const wk=[],lw=[];for(let i=0;i<7;i++){const a=dayMood(addDays(tk,-i)),b=dayMood(addDays(tk,-7-i));if(a)wk.push(a);if(b)lw.push(b);}
+const p=patterns();
+let h=`<section class="blk"><h2>Mood, last 14 days</h2><p class="mute small">From your morning and evening check-ins, 1 to 5.</p><div class="mbars" role="img" aria-label="Mood for the last 14 days">${bars}</div><div class="wk"><div><b>This week</b><p>${wk.length?avg(wk).toFixed(1):'No check-ins'}</p></div><div><b>Last week</b><p>${lw.length?avg(lw).toFixed(1):'No check-ins'}</p></div><div><b>Low days in a row</b><p>${lowStreak()}</p></div></div></section>`;
+h+=`<section class="blk"><h2>What moves your mood</h2>`;
+if(!p.items.length)h+=`<p class="mute">After about a week of check-ins this shows which habits line up with your better days. ${p.n} ${p.n===1?'day':'days'} logged so far.</p>`;
+else{h+=`<p class="mute small">Average mood on days you did it vs days you didn't. This shows what goes together, not what causes what, but it's a strong hint.</p>`;
+p.items.slice(0,8).forEach(x=>{h+=`<div class="ln"><div class="lt"><b>${esc(x.label)}</b><span class="pace ${x.d>=0?'ok':'bad'}">${x.d>=0?'+':''}${x.d.toFixed(1)}</span></div><p class="small mute">${x.a.toFixed(1)} on days you did, ${x.b.toFixed(1)} on days you didn't.</p></div>`;});}
+return h+`</section>`;}
+
+/* if-then plans */
+function matchPlans(){const d=new Date(),hr=d.getHours(),dow=d.getDay();const now=hr>=21||hr<4?'night':(dow===0||dow===6)&&hr>=10&&hr<18?'weekend':hr>=17?'evening':'day';
+return S.ifthen.filter(p=>p.ctx===now).concat(S.ifthen.filter(p=>p.ctx==='any'));}
+function vPlans(){const m=matchPlans()[0];let h=`<section class="blk"><h2>If-then plans</h2><p class="mute small">Decide now, so the bad moment doesn't have to. The Rotting button shows the plan that fits the time of day.</p>${m?`<div class="plan"><b>Right now</b>If ${esc(lc1(m.when))}, then ${esc(lc1(m.then))}.</div>`:''}`;
+CTX.forEach(([c,l])=>{const list=S.ifthen.filter(p=>p.ctx===c);if(!list.length)return;h+=`<h3>${l}</h3>`;list.forEach(p=>{h+=`<div class="fr"><span>If ${esc(lc1(p.when))}, then ${esc(lc1(p.then))}.<small>${p.used?`Used ${p.used} ${p.used===1?'time':'times'}`:'Not used yet'}</small></span><span class="row" style="margin:0"><button class="btn sm" data-a="itused" data-id="${p.id}">Used it</button><button class="rm" data-a="itrm" data-id="${p.id}" aria-label="Remove">×</button></span></div>`;});});
+h+=`<h3>Add a plan</h3><form id="itadd"><div class="fields"><label>If<input id="it-when" placeholder="It's Sunday night and I'm dreading work" autocomplete="off"></label><label>Then<input id="it-then" placeholder="I lay out clothes and plan one good thing for Monday" autocomplete="off"></label><label>When it applies<select id="it-ctx">${CTX.map(([c,l])=>`<option value="${c}">${l}</option>`).join('')}</select></label></div><div class="row"><button class="btn sm navy">Add plan</button></div></form></section>`;
+return h;}
+
+/* time capsule */
+function vCapsule(){const c=S.capsule,tk=today();
+if(!c.written)return `<section class="blk"><h2>Time capsule</h2><p>Write a letter to yourself. It locks until ${longDate(c.opens)}, your year-end review.</p><p class="mute small">Some prompts: What are you scared of right now? What do you hope is true by then? What do you want to say to her?</p><textarea id="capin" rows="10" placeholder="Dear December 2027 me,"></textarea><div class="row"><button class="btn navy" data-a="capseal">Seal it</button></div></section>`;
+if(tk<c.opens)return `<section class="blk target"><h2>Sealed</h2><p class="big">${diff(tk,c.opens)} days</p><p class="mute">Written ${longDate(c.written)}. Opens ${longDate(c.opens)}. No peeking, it's locked.</p></section>`;
+return `<section class="blk"><h2>Your letter from ${longDate(c.written)}</h2><p class="ans">${esc(c.text)}</p></section>`;}
+
+/* money: repayment countdown, setup checklist, spending */
+function repayCard(){const dd=S.repayStart?diff(today(),S.repayStart):null;
+return `<section class="blk${dd!==null&&dd>=0&&dd<=30?' target':''}"><h2>Loan payments start</h2>${dd===null?`<p class="mute">Federal loans usually get about 6 months of grace after graduation. For a December 2026 grad, that's around June 2027. Confirm the exact date on your servicer's site, then set it here.</p>`:`<p class="big">${dd>0?dd+' days':dd===0?'Today':'Started'}</p><p class="mute">${longDate(S.repayStart)}. The docket warns you at 60, 30, 14, 7 and 1 days out.</p>`}<div class="fields"><label>First payment date<input type="date" id="repay" data-f="repay" value="${esc(S.repayStart)}"></label></div></section>`;}
+function vSetup(){const d=S.setup.filter(x=>x.done).length;return `<section class="blk"><div class="hd"><h2>New grad money setup</h2><span class="ct">${d} of ${S.setup.length}</span></div><div class="bar blue"><i style="width:${S.setup.length?d/S.setup.length*100:0}%"></i></div><p class="mute small">One-time stuff that's easy to miss in your first months at a new job. The docket hands you one every Monday.</p><div class="checks">${S.setup.map(x=>`<button class="chk${x.done?' on':''}" data-a="setup" data-id="${x.id}"><span class="box"></span><span class="tx">${esc(x.t)}${x.sub?`<small>${esc(x.sub)}</small>`:''}</span></button>`).join('')}</div></section>`;}
+const monthKey=off=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+off);return d.getFullYear()+'-'+pad(d.getMonth()+1);};
+const monthName=mk=>MONTHS[+mk.slice(5)-1]+' '+mk.slice(0,4);
+function spendForm(){return `<div class="fields sq"><label>Amount<input id="sq-amt" inputmode="decimal" placeholder="$" autocomplete="off"></label><label>What<input id="sq-what" placeholder="Coffee, groceries..." autocomplete="off"></label><label>Category<select id="sq-cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label></div><div class="tagbtns">${TAGS.map(([k,l])=>`<button class="btn sm ${k}" data-a="spendadd" data-v="${k}">${l}</button>`).join('')}</div>`;}
+function spendCard(){const t=S.spend.filter(x=>x.date===today()).reduce((a,x)=>a+x.amt,0);return `<section class="blk"><div class="hd"><h2>Spent something?</h2><span class="ct">${money0(t)} today</span></div><p class="mute small">Five seconds. Then tap need, want, or joy.</p>${spendForm()}</section>`;}
+const hbar=(l,v,max,cls)=>`<div class="hb"><span>${esc(l)}</span><div class="bar ${cls||''}"><i style="width:${max?v/max*100:0}%"></i></div><b class="num">${money0(v)}</b></div>`;
+function vSpend(){const mk=monthKey(smon),list=S.spend.filter(x=>x.date.startsWith(mk)),tot=list.reduce((a,x)=>a+x.amt,0),prev=S.spend.filter(x=>x.date.startsWith(monthKey(smon-1))).reduce((a,x)=>a+x.amt,0);
+const tags=TAGS.map(([k,l])=>[k,l,list.filter(x=>x.tag===k).reduce((a,x)=>a+x.amt,0)]),tmax=Math.max(1,...tags.map(t=>t[2]));
+const cats={};list.forEach(x=>{cats[x.cat]=(cats[x.cat]||0)+x.amt;});const cr=Object.entries(cats).sort((a,b)=>b[1]-a[1]),cmax=cr.length?cr[0][1]:1;
+const cof=list.filter(x=>x.cat==='Coffee'),th=num(S.budget.takeHome)||0;
+let h=`<section class="blk"><h2>Log a purchase</h2>${spendForm()}</section>`;
+h+=`<section class="blk"><div class="hd"><h2>${monthName(mk)}</h2><span class="row" style="margin:0"><button class="btn sm" data-a="smon" data-v="-1" aria-label="Previous month">Prev</button>${smon<0?`<button class="btn sm" data-a="smon" data-v="1" aria-label="Next month">Next</button>`:''}</span></div><p class="big">${money0(tot)}</p><p class="mute small">${prev?`${monthName(monthKey(smon-1))}: ${money0(prev)}. `:''}${th?`That's ${pc(tot/th)} of your take-home pay.`:'Add take-home pay in Loans and savings to see your share.'}</p>
+<h3>Need, want, joy</h3>${tags.map(([k,l,v])=>hbar(l,v,tmax,k)).join('')}<p class="mute small">Joy is the stuff that actually makes you happy. Wants are the ones worth a second look.</p>
+<h3>By category</h3>${cr.length?cr.map(([c,v])=>hbar(c,v,cmax)).join(''):'<p class="mute">Nothing logged this month.</p>'}
+${cof.length?`<p class="note">Store coffee this month: ${cof.length} ${cof.length===1?'time':'times'}, ${money0(cof.reduce((a,x)=>a+x.amt,0))}. Your rule is coffee made at home.</p>`:''}</section>`;
+h+=`<section class="blk"><h2>Entries</h2>${list.length?list.slice(0,60).map(x=>`<div class="fr"><span><b class="num">${money(x.amt)}</b> ${esc(x.what||x.cat)}<small>${fmt(x.date)}, ${esc(x.cat)}, ${esc((TAGS.find(t=>t[0]===x.tag)||['', ''])[1])}</small></span><button class="rm" data-a="srm" data-id="${x.id}" aria-label="Remove">×</button></div>`).join(''):'<p class="mute">Nothing logged this month.</p>'}</section>`;
+return h;}
+function vMoney(){let h=segBar(mseg,[['loans','Loans and savings'],['spend','Spending'],['setup','Money setup']],'mseg');
+if(mseg==='loans')h+=repayCard()+lifeParts('money');if(mseg==='spend')h+=vSpend();if(mseg==='setup')h+=vSetup();return h;}
+
+/* career */
+function vCareer(){const c=S.career,tk=today(),dj=c.start?diff(c.start,tk):null;
+let h=`<section class="blk"><h2>New job, first 90 days</h2><div class="fields"><label>Start date<input type="date" id="cstart" data-f="cstart" value="${esc(c.start)}"></label></div>${dj===null?'':dj<0?`<p class="big">${-dj} days</p><p class="mute">until day one.</p>`:`<p class="big">Day ${dj+1}</p><p class="mute">${dj<90?`First ${dj<30?30:dj<60?60:90} days.`:'Past the first 90. The habits you built are the job now.'}</p>`}<p class="mute small">The docket hands you the next item every Monday for your first 100 days.</p>`;
+[30,60,90].forEach(ph=>{const list=c.plan.filter(x=>x.ph===ph),d=list.filter(x=>x.done).length;h+=`<h3>Days ${ph-29} to ${ph} <span class="ct">${d}/${list.length}</span></h3><div class="checks">${list.map(x=>`<button class="chk${x.done?' on':''}" data-a="cplan" data-id="${x.id}"><span class="box"></span><span class="tx">${esc(x.t)}</span></button>`).join('')}</div>`;});
+h+=`</section>`;const sd=c.skills.filter(x=>x.done).length;
+h+=`<section class="blk"><div class="hd"><h2>Ready for the next move</h2><span class="ct">${sd} of ${c.skills.length}</span></div><div class="bar blue"><i style="width:${c.skills.length?sd/c.skills.length*100:0}%"></i></div><p class="mute small">What you'll want in hand when it's time to apply for analysis roles.</p><div class="checks">${c.skills.map(x=>`<button class="chk${x.done?' on':''}" data-a="cskill" data-id="${x.id}"><span class="box"></span><span class="tx">${esc(x.t)}</span></button>`).join('')}</div><form class="add" id="skadd"><input id="skin" placeholder="Add a skill or credential" autocomplete="off"><button class="btn sm">Add</button></form></section>`;
+h+=`<section class="blk"><div class="hd"><h2>Coffee chats</h2><span class="ct">${c.chats.length}</span></div><p class="mute small">Log it and the docket reminds you to send a thank-you the next day.</p><form id="chatadd"><div class="fields"><label>Who<input id="ch-who" autocomplete="off"></label><label>Where they work<input id="ch-org" autocomplete="off"></label><label>Date<input type="date" id="ch-date"></label></div><label class="fq"><span>What you learned, and the next step</span><textarea id="ch-notes" rows="2"></textarea></label><div class="row"><button class="btn sm navy">Log chat</button></div></form>`;
+c.chats.slice(0,30).forEach(x=>{h+=`<div class="fr"><span><b>${esc(x.who)}</b>${x.org?', '+esc(x.org):''}<small>${fmt(x.date)}${x.notes?'. '+esc(x.notes):''}</small></span><span class="row" style="margin:0"><button class="btn sm${x.thanked?' navy':''}" data-a="chatthank" data-id="${x.id}">${x.thanked?'Thanked':'Thank-you sent?'}</button><button class="rm" data-a="chatrm" data-id="${x.id}" aria-label="Remove">×</button></span></div>`;});
+const ww=S.wins.filter(w=>w.area==='career');
+h+=`</section><section class="blk"><div class="hd"><h2>Work wins</h2><span class="ct">${ww.length}</span></div><p class="mute small">Your bonus case and your next resume. Log them on the Docket.</p>${ww.slice(0,8).map(w=>`<div class="fr"><span>${esc(w.t)}<small>${fmt(w.date)}</small></span></div>`).join('')||'<p class="mute">None yet.</p>'}</section>`;
+return h;}
+
+/* life: new people, food, admin, reading */
+function vMeet(){const tk=today(),mk=tk.slice(0,7);const cnt=STAGES.map(([k])=>S.contacts.filter(c=>c.stage===k).length);
+const im=S.invites.filter(x=>x.date.startsWith(mk)),sent=im.filter(x=>x.dir==='sent').length,got=im.filter(x=>x.dir==='got').length,as=S.invites.filter(x=>x.dir==='sent').length,ag=S.invites.filter(x=>x.dir==='got').length;
+let h=`<section class="blk"><h2>New people</h2><p class="mute small">Friendship is mostly follow-through. Log people you meet and the docket nudges the next step.</p><div class="funnel">${STAGES.map(([k,l],i)=>`<div><b>${cnt[i]}</b><span>${l}</span></div>`).join('')}</div>
+<form id="cadd"><div class="fields"><label>Name<input id="c-n" autocomplete="off"></label><label>Where you met<input id="c-where" placeholder="Trivia at..." autocomplete="off"></label></div><label class="fq"><span>One thing to remember about them</span><input id="c-detail" autocomplete="off"></label><div class="row"><button class="btn sm navy">Add person</button></div></form>`;
+STAGES.forEach(([k,l],i)=>{const list=S.contacts.filter(c=>c.stage===k);if(!list.length)return;h+=`<h3>${l}</h3>`;list.forEach(c=>{const nx=STAGES[i+1];h+=`<div class="fr"><span><b>${esc(c.n)}</b><small>${c.where?esc(c.where)+', ':''}met ${fmt(c.met)}${c.detail?'. '+esc(c.detail):''}</small></span><span class="row" style="margin:0">${nx?`<button class="btn sm" data-a="cstage" data-id="${c.id}">${nx[1]}</button>`:''}<button class="rm" data-a="crm" data-id="${c.id}" aria-label="Remove">×</button></span></div>`;});});
+h+=`</section><section class="blk"><h2>Invites</h2><div class="wk"><div><b>You invited, this month</b><p>${sent}</p></div><div><b>You got invited</b><p>${got}</p></div><div><b>All time</b><p>${as} sent, ${ag} got</p></div></div><p class="note">${!sent?'You haven\'t invited anyone this month. Pick one person from the list above.':ag<as/2?'You\'re doing most of the inviting. Keep going, it compounds.':'Good balance. People are inviting you back.'}</p>
+<form id="invadd"><div class="fields"><label>Direction<select id="i-dir"><option value="sent">I invited</option><option value="got">I got invited</option></select></label><label>Who<input id="i-who" autocomplete="off"></label><label>To what<input id="i-what" autocomplete="off"></label></div><div class="row"><button class="btn sm navy">Log invite</button></div></form>${S.invites.slice(0,10).map(x=>`<div class="fr"><span>${x.dir==='sent'?'You invited':'Invited by'} ${esc(x.who)}${x.what?': '+esc(x.what):''}<small>${fmt(x.date)}</small></span><button class="rm" data-a="invrm" data-id="${x.id}" aria-label="Remove">×</button></div>`).join('')}</section>`;
+return h;}
+const planWeekKey=k=>{const d=fromKey(k);if(d.getDay()===0)d.setDate(d.getDate()+1);return weekStart(d);};
+function groceryItems(wk){const picks=S.mealWeek[wk]||[];const seen=new Map();picks.forEach(id=>{const m=S.meals.find(x=>x.id===id);(m?m.ing:[]).forEach(i=>{const k=i.trim().toLowerCase();if(k&&!seen.has(k))seen.set(k,i.trim());});});const g=S.grocery[wk]||{};(g.extra||[]).forEach(i=>{const k=i.toLowerCase();if(!seen.has(k))seen.set(k,i);});return [...seen.values()];}
+function vFood(){const wk=planWeekKey(today()),picks=S.mealWeek[wk]||[],g=S.grocery[wk]||{c:{},extra:[]},items=groceryItems(wk);
+let h=`<section class="blk"><div class="hd"><h2>Dinners this week</h2><span class="ct">Week of ${fmt(wk)}</span></div><p class="mute small">Pick 4 or 5. Leftovers cover the rest. The grocery list builds itself.</p><div class="chipset">${S.meals.map(m=>`<button data-a="mealpick" data-id="${m.id}" aria-pressed="${picks.includes(m.id)}">${esc(m.n)}</button>`).join('')}</div><p class="small">${picks.length} picked.</p></section>`;
+h+=`<section class="blk"><div class="hd"><h2>Grocery list</h2><span class="ct">${items.filter(i=>(g.c||{})[i.toLowerCase()]).length} of ${items.length}</span></div>`;
+if(!items.length)h+=`<p class="mute">Pick dinners above and it fills in.</p>`;
+const groups={};items.forEach(i=>{(groups[aisleOf(i)]=groups[aisleOf(i)]||[]).push(i);});
+AISLES.map(a=>a[0]).forEach(a=>{if(!groups[a])return;h+=`<h3>${a}</h3><div class="checks">${groups[a].map(i=>{const on=!!(g.c||{})[i.toLowerCase()];return `<button class="chk${on?' on':''}" data-a="groc" data-t="${esc(i)}"><span class="box"></span><span class="tx">${esc(i)}</span></button>`;}).join('')}</div>`;});
+h+=`<form class="add" id="grocadd"><input id="gr-in" placeholder="Add something else" autocomplete="off"><button class="btn sm">Add</button></form><p class="note">Your weak-spot snacks don't go on this list. Treats are planned.</p></section>`;
+h+=`<section class="blk"><h2>Your rotation</h2><p class="mute small">Meals you actually like. Save the Recime or Instagram link so you can find it again.</p>${S.meals.map(m=>`<div class="fr"><span><b>${esc(m.n)}</b><small>${esc(m.ing.join(', '))}${m.link&&/^https:\/\//.test(m.link)?` <a href="${esc(m.link)}" target="_blank" rel="noopener">Recipe</a>`:''}</small></span><button class="rm" data-a="mealrm" data-id="${m.id}" aria-label="Remove">×</button></div>`).join('')}
+<form id="mealadd"><div class="fields"><label>Meal<input id="m-n" autocomplete="off"></label><label>Recipe link<input id="m-link" placeholder="https://" autocomplete="off"></label></div><label class="fq"><span>Ingredients, separated by commas</span><input id="m-ing" autocomplete="off"></label><div class="row"><button class="btn sm navy">Add meal</button></div></form></section>`;
+return h;}
+function adminDone(a){if(a.every&&a.date){const d=fromKey(a.date);d.setMonth(d.getMonth()+a.every);a.date=key(d);}else if(!a.every)a.done=true;a.lastDone=today();}
+function vAdmin(){const tk=today(),list=S.admin.filter(a=>!a.done).sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1);
+let h=`<section class="blk"><h2>Life admin</h2><p class="mute small">The quiet stuff that costs money when it's missed. Set dates and the docket warns you two weeks ahead.</p>`;
+list.forEach(a=>{const dd=a.date?diff(tk,a.date):null;h+=`<div class="ln"><div class="lt"><b>${esc(a.t)}</b><span class="small ${dd!==null&&dd<=14?'due':'mute'}">${dd===null?'No date yet':dd<0?`${-dd} days overdue`:dd===0?'Today':`In ${dd} days`}</span></div><div class="fields"><label>Date<input type="date" id="ad-${a.id}" data-f="adate" data-id="${a.id}" value="${esc(a.date)}"></label><label>Repeats<select id="ae-${a.id}" data-f="aevery" data-id="${a.id}">${[[0,'Once'],[6,'Every 6 months'],[12,'Every year']].map(([v,l])=>`<option value="${v}"${a.every===v?' selected':''}>${l}</option>`).join('')}</select></label></div><div class="row"><button class="btn sm" data-a="admindone" data-id="${a.id}">${a.every?'Done, schedule the next':'Done'}</button><button class="rm" data-a="adminrm" data-id="${a.id}" aria-label="Remove">×</button></div></div>`;});
+h+=`<form class="add" id="aadd"><input id="a-t" placeholder="Add something, like car registration" autocomplete="off"><button class="btn sm">Add</button></form></section>`;
+return h;}
+function vReading(){const yr=String(Math.max(new Date().getFullYear(),2027)),done=S.books.filter(b=>b.status==='done'&&(b.done||'').startsWith(yr));
+const sec=(st,title,btn)=>{const list=S.books.filter(b=>b.status===st);if(!list.length)return '';return `<h3>${title}</h3>${list.map(b=>`<div class="fr"><span><b>${esc(b.t)}</b>${b.by?' by '+esc(b.by):''}${b.take?`<small>${esc(b.take)}</small>`:''}${st==='done'&&b.done?`<small>Finished ${fmt(b.done)}</small>`:''}</span><span class="row" style="margin:0">${btn?`<button class="btn sm" data-a="bookstat" data-id="${b.id}">${btn}</button>`:''}<button class="rm" data-a="bookrm" data-id="${b.id}" aria-label="Remove">×</button></span></div>`).join('')}`;};
+return `<section class="blk"><div class="hd"><h2>Reading</h2><span class="ct">${done.length} of 12 in ${yr}</span></div><div class="bar blue"><i style="width:${Math.min(1,done.length/12)*100}%"></i></div><p class="mute small">A book instead of the scroll. Write one line you want to remember when you finish.</p>${sec('reading','Reading now','Finished')}${sec('want','Want to read','Start')}${sec('done','Finished','')}
+<form id="badd"><div class="fields"><label>Title<input id="b-t" autocomplete="off"></label><label>Author<input id="b-by" autocomplete="off"></label><label>Status<select id="b-st"><option value="reading">Reading now</option><option value="want">Want to read</option><option value="done">Finished</option></select></label></div><div class="row"><button class="btn sm navy">Add book</button></div></form></section>`;}
+function vLife(){let h=segBar(lseg,[['people','People'],['meet','New people'],['food','Food'],['home','Home'],['admin','Life admin'],['reading','Reading']],'lseg');
+if(lseg==='people'||lseg==='home')h+=lifeParts(lseg);if(lseg==='meet')h+=vMeet();if(lseg==='food')h+=vFood();if(lseg==='admin')h+=vAdmin();if(lseg==='reading')h+=vReading();return h;}
+function vCoach(){let h=segBar(cseg,[['checkins','Check-ins'],['patterns','Patterns'],['plans','If-then plans'],['capsule','Time capsule'],['settings','Settings']],'cseg');const all=coachOld(),i=all.indexOf('<section class="blk"><h2>Settings</h2>');
+if(cseg==='checkins')h+=all.slice(0,i);if(cseg==='settings')h+=all.slice(i);if(cseg==='patterns')h+=vPatterns();if(cseg==='plans')h+=vPlans();if(cseg==='capsule')h+=vCapsule();return h;}
+
+/* automatic docket items for everything above */
+function moreTasks(k,out,o){const {dow,isToday}=o,x=(peek(k).x||[]);
+const pickOne=(prefix,list,open)=>{const dk=x.find(v=>v.startsWith(prefix));if(dk&&isToday){const it=list.find(i=>prefix+i.id===dk);if(it)return it;}return list.find(open);};
+if(S.repayStart){const dd=diff(k,S.repayStart);if([60,30,14,7,1].includes(dd))out.push({k:'repay'+dd,t:`Loan payments start in ${dd} ${dd===1?'day':'days'}`,sub:`${fmt(S.repayStart)}. Is autopay on and the money set aside?`,tag:'Money',act:'money',id:'loans',red:dd<=7?1:0});if(dd===0)out.push({k:'repay0',t:'Loan payments start today',tag:'Money',act:'money',id:'loans',red:1});}
+if(dow===1){const s=pickOne('setup:',S.setup,i=>!i.done);if(s)out.push({k:'setup:'+s.id,t:`Money setup: ${s.t}`,sub:s.sub,tag:'Money',act:'money',id:'setup',fn:()=>{s.done=true;},undo:()=>{s.done=false;}});}
+const js=S.career.start;if(js){const dj=diff(js,k);if(dj>=0&&dj<=100&&(dow===1||dj===0)){const ph=dj<30?30:dj<60?60:90;const it=pickOne('jp:',S.career.plan,i=>!i.done&&i.ph<=ph);if(it)out.push({k:'jp:'+it.id,t:`New job: ${it.t}`,sub:`Day ${dj+1}.`,tag:'Career',act:'goals',id:'career',fn:()=>{it.done=true;},undo:()=>{it.done=false;}});}}
+S.career.chats.forEach(c=>{const dd=diff(c.date,k);if(dd>=1&&dd<=3&&(!c.thanked||(isToday&&x.includes('ty:'+c.id))))out.push({k:'ty:'+c.id,t:`Send a thank-you to ${c.who}`,sub:c.org?`Coffee chat, ${c.org}`:'Coffee chat',tag:'Career',fn:()=>{c.thanked=true;},undo:()=>{c.thanked=false;}});});
+S.contacts.forEach(c=>{const dd=diff(c.met,k);if(dd>=1&&dd<=7&&(c.stage==='met'||(isToday&&x.includes('fu:'+c.id))))out.push({k:'fu:'+c.id,t:`Follow up with ${c.n}`,sub:[c.where?'Met at '+c.where:'',c.detail].filter(Boolean).join('. '),tag:'People',fn:()=>{c.stage='followed';c.last=k;},undo:()=>{c.stage='met';}});});
+if(isToday&&(dow===4||dow===5)){const c=pickOne('inv:',S.contacts,c=>c.stage==='followed'&&diff(c.last||c.met,k)>=7);if(c)out.push({k:'inv:'+c.id,t:`Invite ${c.n} to something this weekend`,sub:'Low stakes: coffee, a museum, trivia',tag:'People',fn:()=>{c.last=k;S.invites.unshift({id:uid(),date:k,dir:'sent',who:c.n,what:'Weekend plan'});}});}
+S.admin.forEach(a=>{if(!a.date||a.done)return;const dd=diff(k,a.date);if(dd===14)out.push({k:'ad14:'+a.id,t:`In 2 weeks: ${a.t}`,sub:`${fmt(a.date)}. Book it or get ready now.`,tag:'Admin',act:'life',id:'admin'});else if(dd===0||(isToday&&dd<0))out.push({k:'ad:'+a.id,t:dd<0?`Overdue: ${a.t}`:`Today: ${a.t}`,sub:fmt(a.date),tag:'Admin',red:1,act:'life',id:'admin'});});
+if(dow===0&&(!(S.mealWeek[planWeekKey(k)]||[]).length||x.includes('meals')))out.push({k:'meals',t:"Pick this week's dinners",sub:'The grocery list builds itself',tag:'Food',act:'life',id:'food'});
+if(isToday&&lowStreak()>=3)out.push({k:'lowmood',t:'Text someone you trust and get outside for 10 minutes',sub:'Three or more low days in a row',tag:'You',red:1});
+if(S.capsule.written&&k===S.capsule.opens)out.push({k:'capsule',t:'Open your time capsule',tag:'Coach',act:'coach',id:'capsule',red:1});}
+
+function moreField(f,t,v){if(f==='repay')S.repayStart=v;else if(f==='cstart')S.career.start=v;
+else if(f==='adate'){const a=S.admin.find(z=>z.id===t.dataset.id);if(a)a.date=v;}
+else if(f==='aevery'){const a=S.admin.find(z=>z.id===t.dataset.id);if(a)a.every=Number(v);}}
+
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,tk=today();
+const rm=(arr,key)=>{tombstone(id);S[key]=S[key].filter(x=>x.id!==id);save();render();};
+switch(a){
+case 'mseg':mseg=id;render();break;
+case 'cseg':cseg=id;render();break;
+case 'mood':{const r=day(tk),f=b.dataset.k,v=Number(b.dataset.v);r[f]=r[f]===v?0:v;save();render();if(lowStreak()>=3&&r[f]&&r[f]<=2)toast('Rough stretch. Check the docket for one small step.');break;}
+case 'spendadd':{const amt=num(($('#sq-amt')||{}).value);if(!(amt>0)){toast('Add an amount first.');break;}S.spend.unshift({id:uid(),date:tk,amt:Math.round(amt*100)/100,what:(($('#sq-what')||{}).value||'').trim(),cat:($('#sq-cat')||{}).value||'Other',tag:b.dataset.v});$('#sq-amt').value='';$('#sq-what').value='';save();render();toast(b.dataset.v==='want'?'Logged. Was it worth it?':'Logged.');break;}
+case 'srm':rm(S.spend,'spend');break;
+case 'smon':smon=Math.min(0,smon+Number(b.dataset.v));render();break;
+case 'itused':{const p=S.ifthen.find(x=>x.id===id);if(p){p.used=(p.used||0)+1;save();}if(!$('#sheet').hidden){closeSheet();}render();toast('Good. That\'s how it sticks.');break;}
+case 'itrm':rm(S.ifthen,'ifthen');break;
+case 'capseal':{const v=(($('#capin')||{}).value||'').trim();if(!v){toast('Write something first.');break;}capDraft=v;openSheet(`<h2>Seal your letter?</h2><p>You can't read or change it until ${longDate(S.capsule.opens)}.</p><div class="row"><button class="btn navy" data-a="capconfirm">Seal it</button><button class="btn" data-a="close">Not yet</button></div>`);break;}
+case 'capconfirm':{if(capDraft){S.capsule.text=capDraft;S.capsule.written=tk;capDraft='';save();}closeSheet();render();toast('Sealed. See you in December.');break;}
+case 'setup':{const x=S.setup.find(z=>z.id===id);x.done=!x.done;save();render();break;}
+case 'cplan':{const x=S.career.plan.find(z=>z.id===id);x.done=!x.done;save();render();break;}
+case 'cskill':{const x=S.career.skills.find(z=>z.id===id);x.done=!x.done;save();render();break;}
+case 'chatthank':{const x=S.career.chats.find(z=>z.id===id);x.thanked=!x.thanked;save();render();break;}
+case 'chatrm':tombstone(id);S.career.chats=S.career.chats.filter(x=>x.id!==id);save();render();break;
+case 'cstage':{const c=S.contacts.find(z=>z.id===id),i=STAGES.findIndex(s=>s[0]===c.stage);if(i<STAGES.length-1){c.stage=STAGES[i+1][0];c.last=tk;save();render();if(c.stage==='friend')toast(`${c.n} is a friend now. That's the whole point.`);}break;}
+case 'crm':rm(S.contacts,'contacts');break;
+case 'invrm':rm(S.invites,'invites');break;
+case 'mealpick':{const wk=planWeekKey(tk),l=S.mealWeek[wk]||(S.mealWeek[wk]=[]),i=l.indexOf(id);if(i<0)l.push(id);else l.splice(i,1);const r=day(tk);if(l.length&&tasksFor(tk).some(t=>t.k==='meals')&&!r.x.includes('meals'))r.x.push('meals');save();render();break;}
+case 'mealrm':rm(S.meals,'meals');break;
+case 'groc':{const wk=planWeekKey(tk),g=S.grocery[wk]||(S.grocery[wk]={c:{},extra:[]}),k=String(b.dataset.t).toLowerCase();g.c=g.c||{};g.c[k]=!g.c[k];save();render();break;}
+case 'admindone':{const x=S.admin.find(z=>z.id===id);adminDone(x);save();render();toast(x.every?`Next one: ${fmt(x.date)}.`:'Done.');break;}
+case 'adminrm':rm(S.admin,'admin');break;
+case 'bookstat':{const x=S.books.find(z=>z.id===id);if(x.status==='want'){x.status='reading';save();render();}else openSheet(`<h2>Finished ${esc(x.t)}</h2><label class="fq"><span>One line you want to remember</span><textarea id="b-take" rows="3"></textarea></label><div class="row"><button class="btn navy" data-a="booksave" data-id="${x.id}">Save</button></div>`);break;}
+case 'booksave':{const x=S.books.find(z=>z.id===id);x.status='done';x.done=tk;x.take=(($('#b-take')||{}).value||'').trim();bumpBooks();save();closeSheet();render();toast('Another one down.');break;}
+case 'bookrm':rm(S.books,'books');bumpBooks();break;
+}});
+function bumpBooks(){const yr=String(Math.max(new Date().getFullYear(),2027)),n=S.books.filter(b=>b.status==='done'&&(b.done||'').startsWith(yr)).length,g=S.side.find(x=>x.id==='g1');if(g&&n>g.k){g.k=Math.min(g.n,n);}}
+document.addEventListener('submit',ev=>{const fm=ev.target,tk=today(),val=id=>(($('#'+id)||{}).value||'').trim(),clr=(...ids)=>ids.forEach(i=>{const e=$('#'+i);if(e)e.value='';});
+if(fm.id==='itadd'){const w=val('it-when'),t=val('it-then');if(!w||!t){toast('Fill in both parts.');return;}S.ifthen.push({id:uid(),ctx:$('#it-ctx').value,when:w,then:t,used:0});clr('it-when','it-then');}
+else if(fm.id==='cadd'){const n=val('c-n');if(!n)return;S.contacts.unshift({id:uid(),n,where:val('c-where'),detail:val('c-detail'),met:tk,stage:'met',last:tk});clr('c-n','c-where','c-detail');toast('Added. The docket will remind you to follow up.');}
+else if(fm.id==='invadd'){const w=val('i-who');if(!w)return;S.invites.unshift({id:uid(),date:tk,dir:$('#i-dir').value,who:w,what:val('i-what')});clr('i-who','i-what');}
+else if(fm.id==='chatadd'){const w=val('ch-who');if(!w)return;S.career.chats.unshift({id:uid(),date:val('ch-date')||tk,who:w,org:val('ch-org'),notes:val('ch-notes'),thanked:false});clr('ch-who','ch-org','ch-date','ch-notes');toast('Logged. Thank-you reminder is set.');}
+else if(fm.id==='skadd'){const t=val('skin');if(!t)return;S.career.skills.push({id:uid(),t,done:false});clr('skin');}
+else if(fm.id==='mealadd'){const n=val('m-n');if(!n)return;S.meals.push({id:uid(),n,ing:val('m-ing').split(',').map(x=>x.trim()).filter(Boolean),link:val('m-link')});clr('m-n','m-ing','m-link');}
+else if(fm.id==='grocadd'){const t=val('gr-in');if(!t)return;const wk=planWeekKey(tk),g=S.grocery[wk]||(S.grocery[wk]={c:{},extra:[]});(g.extra=g.extra||[]).push(t);clr('gr-in');}
+else if(fm.id==='aadd'){const t=val('a-t');if(!t)return;S.admin.push({id:uid(),t,every:0,date:'',done:false});clr('a-t');}
+else if(fm.id==='badd'){const t=val('b-t');if(!t)return;const st=$('#b-st').value;S.books.unshift({id:uid(),t,by:val('b-by'),status:st,done:st==='done'?tk:'',take:''});clr('b-t','b-by');bumpBooks();}
+else return;save();render();});
+
+/* extra context for the coach, and extra tabs for the sheet */
+function moreContext(){const tk=today(),mk=tk.slice(0,7);const m7=[],am7=[];for(let i=0;i<7;i++){const r=S.days[addDays(tk,-i)];if(r&&r.pm)m7.push(r.pm);if(r&&r.am)am7.push(r.am);}
+const sp=S.spend.filter(x=>x.date.startsWith(mk));const tg=TAGS.map(([k,l])=>`${l} ${money0(sp.filter(x=>x.tag===k).reduce((a,x)=>a+x.amt,0))}`).join(', ');
+const p=patterns().items.slice(0,3).map(x=>`${x.label} (${x.a.toFixed(1)} vs ${x.b.toFixed(1)})`).join('; ');
+const im=S.invites.filter(x=>x.date.startsWith(mk));const c=S.career,dj=c.start?diff(c.start,tk):null;
+const up=S.admin.filter(a=>a.date&&!a.done&&diff(tk,a.date)>=0&&diff(tk,a.date)<=30).map(a=>`${a.t} ${a.date}`).join('; ');
+return `
+Mood last 7 days: evening ${m7.length?avg(m7).toFixed(1):'no check-ins'}, morning energy ${am7.length?avg(am7).toFixed(1):'no check-ins'} (1 to 5). Low days in a row: ${lowStreak()}.
+What lines up with better days: ${p||'not enough check-ins yet'}
+Spending this month: ${money0(sp.reduce((a,x)=>a+x.amt,0))} total. ${tg}.
+New people: ${STAGES.map(([k,l])=>`${l} ${S.contacts.filter(x=>x.stage===k).length}`).join(', ')}. Invites this month: ${im.filter(x=>x.dir==='sent').length} sent, ${im.filter(x=>x.dir==='got').length} received.
+New job: ${dj===null?'start date not set':dj<0?`starts in ${-dj} days`:`day ${dj+1}`}. 90-day plan ${c.plan.filter(x=>x.done).length}/${c.plan.length}. Next-move readiness ${c.skills.filter(x=>x.done).length}/${c.skills.length}. Coffee chats ${c.chats.length}.
+Loan payments start: ${S.repayStart||'date not set'}. Money setup ${S.setup.filter(x=>x.done).length}/${S.setup.length} done.
+Books finished: ${S.books.filter(b=>b.status==='done').length}. Reading now: ${S.books.filter(b=>b.status==='reading').map(b=>b.t).join(', ')||'nothing'}.
+Life admin in the next 30 days: ${up||'nothing dated'}.
+If-then plans used: ${S.ifthen.reduce((a,x)=>a+(x.used||0),0)} times.`;}
+function moreTabs(base){const tk=today(),wk=planWeekKey(tk);
+const m=k=>{const r=S.days[k]||{};return [r.am||'',r.pm||''];};
+const daily=base.daily.map(r=>r.concat(m(r[0])));
+const pat=patterns().items.map(x=>[x.label,x.a,x.b,x.d]);
+const spend=S.spend.map(x=>[x.date,x.amt,x.what||'',x.cat,(TAGS.find(t=>t[0]===x.tag)||['',''])[1]]);
+const mk=tk.slice(0,7),sp=S.spend.filter(x=>x.date.startsWith(mk));
+const sTag=TAGS.map(([k,l])=>[l,sp.filter(x=>x.tag===k).reduce((a,x)=>a+x.amt,0)]);
+const cats={};sp.forEach(x=>{cats[x.cat]=(cats[x.cat]||0)+x.amt;});
+const months={};S.spend.forEach(x=>{const k=x.date.slice(0,7);months[k]=months[k]||{need:0,want:0,joy:0};months[k][x.tag]+=x.amt;});
+const T=(name,widths,blocks)=>({name,widths,blocks});
+return [
+T('Dashboard',[280,420],[{header:['Measure','Value'],rows:base.dashboard}]),
+T('Goals',[240,160,80,100,280,220,220,220,220,320],[{header:['Goal','Life areas','Progress','Pace','Tracked by the app','Q1 milestone','Q2 milestone','Q3 milestone','Q4 milestone','Why (your words)'],rows:base.goals,pct:[3]}]),
+T('Daily',[100,150,150,80,130,90,100,420,110,110],[{header:['Date','Non-negotiables done','Non-negotiables total','Hit rate','Docket items done','Rut button','Wins logged','What got done','Morning energy','Evening mood'],rows:daily,pct:[4],date:[1]}]),
+T('Patterns',[320,150,150,110],[{header:['On days you...','Mood when you did','Mood when you didn\'t','Difference'],rows:pat}]),
+T('Money',[300,120,120,140,110,130],[{title:'Loans',header:['Loan','Balance','Interest rate','Starting balance','Paid down','Interest per day'],rows:base.loans,money:[2,4,6],pct:[3,5]},{title:'Repayment',header:['Item','Value'],rows:[['Loan payments start',S.repayStart||'Not set']],date:[2]},{title:'Savings',header:['Fund','Saved','Goal','Progress'],rows:base.funds,money:[2,3],pct:[4]},{title:'Budget',header:['Item','Amount'],rows:base.budget,money:[2]},{title:'Money setup checklist',header:['Item','Done'],rows:S.setup.map(x=>[x.t,x.done?'Done':''])},{title:'Wishlist (30 day rule)',header:['Added','Item','Price','Decide on'],rows:base.wish,money:[3],date:[1,4]},{title:'Balance log',header:['Date','Loan','Balance'],rows:base.loanLog,money:[3],date:[1]}]),
+T('Spending',[110,110,260,130,90],[{title:'This month by type',header:['Type','Amount'],rows:sTag,money:[2]},{title:'This month by category',header:['Category','Amount'],rows:Object.entries(cats).sort((a,b)=>b[1]-a[1]),money:[2]},{title:'By month',header:['Month','Need','Want','Joy'],rows:Object.keys(months).sort().reverse().map(k=>["'"+k,months[k].need,months[k].want,months[k].joy]),money:[2,3,4]},{title:'Every purchase',header:['Date','Amount','What','Category','Type'],rows:spend,money:[2],date:[1]}]),
+T('People',[200,140,160,110,80,110],[{title:'Keep in touch',header:['Name','Tier','Last reached','Days since','Due','Birthday'],rows:base.people,date:[3]},{title:(base.partner||'Partner')+' visits',header:['Visit','Date','Status'],rows:base.visits,date:[2]},{title:'Out of the room',header:['Date','Type','Where or with who'],rows:base.outings,date:[1]}]),
+T('New people',[180,160,110,110,320],[{title:'People you met',header:['Name','Where you met','Met on','Stage','Detail'],rows:S.contacts.map(c=>[c.n,c.where||'',c.met,(STAGES.find(s=>s[0]===c.stage)||['',''])[1],c.detail||'']),date:[3]},{title:'Invites',header:['Date','Direction','Who','What'],rows:S.invites.map(x=>[x.date,x.dir==='sent'?'You invited':'You were invited',x.who,x.what||'']),date:[1]}]),
+T('Career',[320,110,160,320,100],[{title:'First 90 days',header:['Item','Phase','Done'],rows:S.career.plan.map(x=>[x.t,'First '+x.ph+' days',x.done?'Done':''])},{title:'Ready for the next move',header:['Item','Done'],rows:S.career.skills.map(x=>[x.t,x.done?'Done':''])},{title:'Coffee chats',header:['Date','Who','Where they work','Notes','Thank-you sent'],rows:S.career.chats.map(x=>[x.date,x.who,x.org||'',x.notes||'',x.thanked?'Yes':'']),date:[1]},{title:'Work wins',header:['Date','Win'],rows:S.wins.filter(w=>w.area==='career').map(w=>[w.date,w.t]),date:[1]}]),
+T('Food',[240,420],[{title:'Dinners for the week of '+wk,header:['Meal','Ingredients'],rows:(S.mealWeek[wk]||[]).map(id=>S.meals.find(x=>x.id===id)).filter(Boolean).map(x=>[x.n,x.ing.join(', ')])},{title:'Grocery list',header:['Item','Aisle'],rows:groceryItems(wk).map(i=>[i,aisleOf(i)])},{title:'Rotation',header:['Meal','Ingredients','Recipe link'],rows:S.meals.map(x=>[x.n,x.ing.join(', '),x.link||''])}]),
+T('Admin',[280,120,140],[{header:['Item','Date','Repeats'],rows:S.admin.filter(a=>!a.done).map(a=>[a.t,a.date||'Not set',a.every?'Every '+a.every+' months':'Once']),date:[2]}]),
+T('Reading',[260,180,110,110,420],[{header:['Title','Author','Status','Finished','What to remember'],rows:S.books.map(b=>[b.t,b.by||'',b.status==='done'?'Finished':b.status==='reading'?'Reading now':'Want to read',b.done||'',b.take||'']),date:[4]}]),
+T('Journal',[100,160,520,520],[{header:['Date','Check-in','Your answers','Coach reply'],rows:base.journal,date:[1],wrap:true}]),
+T('Wins',[100,520,80],[{header:['Date','Win','Area'],rows:base.wins,date:[1]}]),
+T('Audit',[100,110,110,110,110,110,110,110],[{header:['Date'].concat(base.areaNames),rows:base.audit,date:[1]}])];}
+function moreDash(){const tk=today(),mk=tk.slice(0,7),m7=[];for(let i=0;i<7;i++){const v=dayMood(addDays(tk,-i));if(v)m7.push(v);}
+const im=S.invites.filter(x=>x.date.startsWith(mk)),c=S.career,dj=c.start?diff(c.start,tk):null,yr=String(Math.max(new Date().getFullYear(),2027));
+const nx=S.admin.filter(a=>a.date&&!a.done&&a.date>=tk).sort((a,b)=>a.date<b.date?-1:1)[0];
+return [['Mood, last 7 days (1 to 5)',m7.length?Number(avg(m7).toFixed(1)):'No check-ins'],['Low days in a row',lowStreak()],['Spending this month',S.spend.filter(x=>x.date.startsWith(mk)).reduce((a,x)=>a+x.amt,0)],
+['Invites this month',`${im.filter(x=>x.dir==='sent').length} sent, ${im.filter(x=>x.dir==='got').length} received`],['New people met',S.contacts.length],['Loan payments start',S.repayStart||'Not set'],
+['New job',dj===null?'Start date not set':dj<0?`Starts in ${-dj} days`:`Day ${dj+1}`],['Books finished this year',S.books.filter(b=>b.status==='done'&&(b.done||'').startsWith(yr)).length],['Next life admin item',nx?`${nx.t}, ${nx.date}`:'Nothing dated'],['If-then plans used',S.ifthen.reduce((a,x)=>a+(x.used||0),0)]];}
 
 /* ---------- sync with Zoe's private Google Sheet (Apps Script web app) ---------- */
 const SK='cg2-sync';
@@ -404,7 +689,7 @@ if(syncAgain){syncAgain=false;syncNow();}}
 function isFresh(x){return !x.journal.length&&!x.wins.length&&!x.outings.length&&!x.loanLog.length&&Object.keys(x.days).length<=3;}
 // Merge two copies: keep everything logged on either side. Settings-type fields come from A.
 function mergeState(A,B){const o=structuredClone(A);const tomb=Object.assign({},B.tomb||{},A.tomb||{});o.tomb=tomb;
-for(const k in (B.days||{})){const b=B.days[k],a=o.days[k];if(!a){o.days[k]=structuredClone(b);continue;}a.d=[...new Set([...(a.d||[]),...(b.d||[])])];a.x=[...new Set([...(a.x||[]),...(b.x||[])])];if(b.rut)a.rut=1;}
+for(const k in (B.days||{})){const b=B.days[k],a=o.days[k];if(!a){o.days[k]=structuredClone(b);continue;}a.d=[...new Set([...(a.d||[]),...(b.d||[])])];a.x=[...new Set([...(a.x||[]),...(b.x||[])])];if(b.rut)a.rut=1;if(b.am&&!a.am)a.am=b.am;if(b.pm&&!a.pm)a.pm=b.pm;}
 const byKey=(arr1,arr2,kf,pick)=>{const m=new Map();(arr2||[]).forEach(x=>m.set(kf(x),x));(arr1||[]).forEach(x=>{const k=kf(x),y=m.get(k);m.set(k,y&&pick?pick(x,y):x);});return [...m.values()].filter(x=>!(x.id&&tomb[x.id]));};
 o.journal=byKey(o.journal,B.journal,x=>x.id,(a,b)=>(!a.reply&&b.reply)?b:a);
 o.wins=byKey(o.wins,B.wins,x=>x.id).sort((a,b)=>a.date<b.date?1:-1);
@@ -423,6 +708,16 @@ if(B.loanAsOf&&B.loanAsOf>(o.loanAsOf||'')){o.loans=structuredClone(B.loans);o.l
 if(!o.partner.name&&B.partner&&B.partner.name)o.partner=structuredClone(B.partner);
 ['loans','funds','side','reset','goals'].forEach(k=>{if(!o[k].length&&B[k]&&B[k].length)o[k]=structuredClone(B[k]);});
 for(const k in DEF.lists){if(!(o.lists[k]||[]).length&&(B.lists&&B.lists[k]||[]).length)o.lists[k]=B.lists[k].slice();}
+o.spend=byKey(o.spend,B.spend,x=>x.id).sort((a,b)=>a.date<b.date?1:-1);
+o.contacts=byKey(o.contacts,B.contacts,x=>x.id,(a,b)=>{const ord=['met','followed','hung','friend'];return ord.indexOf(b.stage)>ord.indexOf(a.stage)?Object.assign({},a,{stage:b.stage,last:b.last}):a;});
+o.invites=byKey(o.invites,B.invites,x=>x.id);o.books=byKey(o.books,B.books,x=>x.id,(a,b)=>(b.status==='done'&&a.status!=='done')?b:a);o.admin=byKey(o.admin,B.admin,x=>x.id,(a,b)=>(b.date||'')>(a.date||'')?b:a);o.meals=byKey(o.meals,B.meals,x=>x.id);
+o.ifthen=byKey(o.ifthen,B.ifthen,x=>x.id,(a,b)=>Object.assign({},a,{used:Math.max(a.used||0,b.used||0)}));
+const bc=B.career||{};o.career.chats=byKey(o.career.chats,bc.chats,x=>x.id,(a,b)=>Object.assign({},a,{thanked:a.thanked||b.thanked}));
+const orDone=(a,b)=>(b||[]).forEach(i=>{const x=(a||[]).find(y=>y.id===i.id);if(x&&i.done)x.done=true;});orDone(o.setup,B.setup);orDone(o.career.plan,bc.plan);orDone(o.career.skills,bc.skills);
+for(const w in (B.mealWeek||{}))if(!(o.mealWeek[w]||[]).length)o.mealWeek[w]=B.mealWeek[w];
+for(const w in (B.grocery||{})){const a=o.grocery[w]||(o.grocery[w]={c:{},extra:[]});const b=B.grocery[w]||{};a.c=Object.assign({},b.c||{},a.c||{});a.extra=[...new Set([...(a.extra||[]),...(b.extra||[])])];}
+if(!o.capsule.written&&B.capsule&&B.capsule.written)o.capsule=structuredClone(B.capsule);
+if(!o.repayStart&&B.repayStart)o.repayStart=B.repayStart;
 if(B.started&&B.started<o.started)o.started=B.started;
 return o;}
 function connectSync(u){u=(u||'').trim();if(!validUrl(u)){toast('That isn\'t a Google Apps Script web app link.');return false;}SY.url=u;SY.rev=0;SY.dirty=false;saveSync();toast('Connected. Syncing your plan...');syncNow();return true;}
@@ -455,7 +750,7 @@ const journal=S.journal.slice().sort((a,b)=>b.ts-a.ts).slice(0,150).map(e=>[e.da
 const wins=S.wins.map(w=>[w.date,w.t,w.area==='career'?'Work':'Life']);
 const audit=S.auditHist.map(x=>[x.date,...AREAS.map(([k])=>x.s[k])]);
 const wish=S.wish.map(w=>[w.added,w.n,w.p||'',addDays(w.added,30)]);
-return {dashboard,goals,daily,loans,funds,budget,loanLog,people,visits,outings,journal,wins,audit,wish,areaNames:AREAS.map(a=>a[1]),partner:partner()};}
+const base={dashboard:dashboard.concat(moreDash()),goals,daily,loans,funds,budget,loanLog,people,visits,outings,journal,wins,audit,wish,areaNames:AREAS.map(a=>a[1]),partner:partner()};base.tabs=moreTabs(base);return base;}
 
 /* ---------- boot ---------- */
 loadSync();

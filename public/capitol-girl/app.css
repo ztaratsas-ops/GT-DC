@@ -73,8 +73,8 @@ textarea{resize:vertical}
 input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);border-color:transparent}
 .qq{font:900 19px/1.35 Merriweather,Georgia,serif;margin:10px 0 12px}
 .ans{background:var(--panel);border-radius:10px;padding:12px 14px;white-space:pre-wrap}
-.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-.tabs button{background:none;border:0;font:600 15px 'Public Sans',sans-serif;color:var(--mute);min-height:58px;cursor:pointer;position:relative}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.tabs button{background:none;border:0;font:600 14px 'Public Sans',sans-serif;color:var(--mute);min-height:58px;cursor:pointer;position:relative}
 .tabs button[aria-current=page]{color:var(--ink)}
 .tabs button[aria-current=page]::before{content:'';position:absolute;top:0;left:28%;right:28%;height:3px;background:var(--red);border-radius:0 0 3px 3px}
 .seg{display:flex;gap:6px;overflow-x:auto;padding:16px 0 2px;scrollbar-width:none}
@@ -183,5 +183,41 @@ details.rec summary{cursor:pointer;font-weight:600;min-height:32px}
 .grid9 button.c{background:var(--navy);color:#fff;font:900 16px/1.15 Merriweather,Georgia,serif;border-color:var(--navy)}
 .status{font-size:14px;color:var(--mute);margin:24px 0 0;text-align:center}
 @media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
-@media(max-width:400px){.flows{grid-template-columns:1fr}}
+@media(max-width:400px){.flows{grid-template-columns:1fr}.tabs button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* mood check-in */
+.mood{display:grid;gap:6px;margin-top:12px}
+.mood>span{font-weight:600;font-size:15px}
+.mrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.mb{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;min-height:54px;padding:6px 2px;display:grid;place-items:center;cursor:pointer;font:inherit}
+.mb b{font:900 18px/1 Merriweather,Georgia,serif}
+.mb small{font-size:13px;color:var(--mute)}
+.mb.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mb.on small{color:var(--bg);opacity:.85}
+.mbars{display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:12px;padding-bottom:2px;border-bottom:1px solid var(--line)}
+.mbars i{flex:1;background:var(--blue);border-radius:3px 3px 0 0;min-height:2px}
+.mbars i.e{background:var(--chip)}
+/* if-then plans */
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:17px}
+.plan b{display:block;font-size:13px;color:var(--mute);font-weight:700;margin-bottom:2px}
+/* bars, funnel, chips, spend */
+.hb{display:grid;grid-template-columns:minmax(0,7em) 1fr auto;gap:10px;align-items:center;margin:8px 0}
+.hb .bar{margin:0;height:10px}
+.hb b{font-variant-numeric:tabular-nums}
+.bar.need i{background:var(--blue)}
+.bar.joy i{background:var(--green)}
+.funnel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.funnel div{background:var(--panel);border-radius:10px;padding:10px 4px;text-align:center}
+.funnel b{display:block;font:900 24px/1.1 Merriweather,Georgia,serif}
+.funnel span{font-size:13px;color:var(--mute)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chipset button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 12px;font:600 14px 'Public Sans',sans-serif;cursor:pointer;min-height:40px;text-align:left}
+.chipset button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fields.sq{grid-template-columns:minmax(0,6em) minmax(0,1fr) minmax(0,9em)}
+.tagbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.tagbtns .need{border-color:var(--blue);color:var(--blue)}
+.tagbtns .want{border-color:var(--red);color:var(--red)}
+.tagbtns .joy{border-color:var(--green);color:var(--green)}
+h3 .ct{font-size:14px;margin-left:6px}
+@media (max-width:440px){.fields.sq{grid-template-columns:minmax(0,5.5em) minmax(0,1fr)}.fields.sq label:last-child{grid-column:1/-1}}
