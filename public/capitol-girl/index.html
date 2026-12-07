@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Capitol Girl</title>
+<meta name="theme-color" content="#0b1a3a">
+<meta name="description" content="Zoe's 2027: the docket, the goals, the money, the people, and a tough coach.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top"><div class="wrap" id="top"><h1>Capitol Girl</h1><p class="sub">Loading your session</p></div></header>
+<main class="wrap" id="main"></main>
+<nav class="tabs" id="tabs" aria-label="Sections">
+<button data-a="tab" data-id="today">Docket</button>
+<button data-a="tab" data-id="goals">Goals</button>
+<button data-a="tab" data-id="life">Life</button>
+<button data-a="tab" data-id="coach">Coach</button>
+</nav>
+<div class="sheet" id="sheet" hidden></div>
+<input type="file" id="importf" accept="application/json,.json" hidden>
+<script src="app.js"></script>
+</body>
+</html>
