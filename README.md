@@ -60,6 +60,15 @@ relative base, and routing is hash-based so no redirect rules are needed.
 
 `npm run icons` regenerates the PWA icons (`scripts/make-icons.mjs`).
 
+## Capitol Girl (separate app)
+
+`public/capitol-girl/` is Zoe's 2027 planner, a separate installable PWA that
+ships with this site at <https://ztaratsas-ops.github.io/GT-DC/capitol-girl/>.
+It is plain HTML/CSS/JS (no build step), has its own manifest and service
+worker, and stores everything in `localStorage` on the phone (backup and
+restore live in Coach > Settings). Fall Line's Workbox config ignores that
+folder so the two apps don't fight over offline caching.
+
 ## Later phases
 
 Phase 2 (My Week), 3 (Food), 4 (People & Jobs), 5 (Google Calendar sync),

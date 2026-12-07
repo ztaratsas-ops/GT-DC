@@ -37,6 +37,10 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
+        // Capitol Girl (public/capitol-girl) is a separate app with its own
+        // service worker; keep Fall Line's worker out of its pages.
+        globIgnores: ["capitol-girl/**"],
+        navigateFallbackDenylist: [/\/capitol-girl\//],
         runtimeCaching: [
           {
             // Dark map tiles — cache so the map survives offline revisits.
