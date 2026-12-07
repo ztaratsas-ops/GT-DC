@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Capitol Girl Sync Setup</title>
+<meta name="theme-color" content="#0b1a3a">
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+ol.big{padding-left:22px}
+ol.big>li{margin:14px 0;font-size:17px}
+ol.big b{font-weight:700}
+.code{width:100%;height:220px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:auto}
+.warn{border-color:var(--red)}
+kbd{font:600 14px 'Public Sans',sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+main{padding-bottom:48px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>Sync setup</h1><p class="sub">One time, about 10 minutes. Do it on your computer.</p></div></header>
+<main class="wrap">
+<section class="blk">
+<h2>What this does</h2>
+<p>Your plan gets saved to your own Google Sheet, <b>Capitol Girl 2027</b> in your Google Drive. Your phone and your computer both read and write it. The sheet also gets readable tabs (Dashboard, Goals, Daily, Money, People, Journal), and your scheduled coach notes read them.</p>
+</section>
+
+<section class="blk">
+<h2>Steps</h2>
+<ol class="big">
+<li>Open your <b>Capitol Girl 2027</b> sheet in Google Sheets on your computer.</li>
+<li>Click <kbd>Extensions</kbd> then <kbd>Apps Script</kbd>. A code editor opens in a new tab.</li>
+<li>Delete everything in the editor. Then copy the code below and paste it in.
+<div class="row"><button class="btn navy" id="copy">Copy the code</button><span class="note" id="copied" role="status"></span></div>
+<textarea class="code" id="code" readonly>Loading the code...</textarea></li>
+<li>Click the save icon (or press <kbd>Ctrl</kbd>+<kbd>S</kbd>). If it asks for a project name, call it <b>Capitol Girl sync</b>.</li>
+<li>Click <kbd>Deploy</kbd> then <kbd>New deployment</kbd>. Click the gear next to "Select type" and choose <kbd>Web app</kbd>.</li>
+<li>Set <b>Execute as</b> to <b>Me</b>, and <b>Who has access</b> to <b>Anyone</b>. Click <kbd>Deploy</kbd>.</li>
+<li>Google asks you to authorize. Pick your account. You'll see "Google hasn't verified this app": click <kbd>Advanced</kbd>, then <kbd>Go to Capitol Girl sync (unsafe)</kbd>, then <kbd>Allow</kbd>. That warning shows for any script you write yourself. This one only touches this sheet.</li>
+<li>Copy the <b>Web app URL</b> it shows you (it ends in <code>/exec</code>).</li>
+<li>Go back to your sheet, open the <b>Setup</b> tab, and paste the URL into the yellow cell.</li>
+<li>A "Tap to connect this device" link appears under it. Click it on your computer. Then open the sheet in the Google Sheets app on your phone and tap the same link there.</li>
+</ol>
+<p>That's it. The app loads your plan, and from then on every change syncs within a few seconds.</p>
+</section>
+
+<section class="blk warn">
+<h2>Keep the URL private</h2>
+<p>Anyone with that web app URL can read and change your app data, so don't post it or share the sheet. If it ever leaks, go to <kbd>Deploy</kbd> then <kbd>Manage deployments</kbd>, archive the old one, make a new deployment, and paste the new URL into the Setup tab.</p>
+</section>
+
+<section class="blk">
+<h2>If something goes wrong</h2>
+<ul>
+<li><b>The app says it couldn't sync:</b> your changes are safe on the device. It retries on its own. If it keeps failing, check that "Who has access" is set to <b>Anyone</b>.</li>
+<li><b>You changed the code later:</b> use <kbd>Deploy</kbd> then <kbd>Manage deployments</kbd>, edit the existing deployment, and pick <b>New version</b>. That keeps the same URL.</li>
+</ul>
+<div class="row"><a class="btn" href="./">Back to the app</a></div>
+</section>
+</main>
+<script>
+{
+const box=document.getElementById('code'),msg=document.getElementById('copied');
+fetch('sync/Code.gs.txt').then(r=>r.text()).then(t=>{box.value=t;}).catch(()=>{box.value='Could not load the code. Check your connection and reload.';});
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(box.value);msg.textContent='Copied.';}catch(e){box.focus();box.select();msg.textContent='Select all and copy (Ctrl+C).';}});
+}
+</script>
+</body>
+</html>
