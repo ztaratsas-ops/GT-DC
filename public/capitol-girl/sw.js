@@ -1,6 +1,6 @@
 /* Capitol Girl service worker: offline app shell, cached fonts, morning docket reminders. */
-const SHELL='cg-shell-v2.0.0';
-const FILES=['./','index.html','app.css','app.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
+const SHELL='cg-shell-v2.1.0';
+const FILES=['./','index.html','app.css','app.js','setup.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('cg-shell-')&&k!==SHELL).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
