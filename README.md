@@ -69,6 +69,15 @@ worker, and stores everything in `localStorage` on the phone (backup and
 restore live in Coach > Settings). Fall Line's Workbox config ignores that
 folder so the two apps don't fight over offline caching.
 
+## Meal Prep (separate app)
+
+`public/meal-prep/` is a kitchen checklist, weekly planner, grocery list and
+recipe box, a separate installable PWA that ships with this site at
+<https://ztaratsas-ops.github.io/GT-DC/meal-prep/>. Plain HTML/CSS/JS, no build
+step. `data.js` is the checklist, `recipes.js` the built-in recipes. Data lives
+in `localStorage` and syncs through Zoe's own Google Sheet
+(`sync/Code.gs.txt`, steps in `setup.html`). No personal data in this repo.
+
 ## Later phases
 
 Phase 2 (My Week), 3 (Food), 4 (People & Jobs), 5 (Google Calendar sync),

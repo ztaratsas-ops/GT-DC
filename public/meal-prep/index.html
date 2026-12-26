@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meal Prep</title>
+<meta name="theme-color" content="#f9c896">
+<meta name="description" content="Kitchen checklist, weekly meal plan, grocery list by store and a recipe box.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<nav id="nav" aria-label="Sections"></nav>
+<header class="top"><div class="bar"><span id="sync" role="status">Saved on this device</span><button class="go" id="inst" data-a="install" hidden>Install</button><button id="nav-settings" data-a="tab" data-v="settings">Settings</button></div>
+<h1 id="h">What's in my kitchen</h1><p class="sub" id="sub"></p><div class="wk" id="wk" hidden></div></header>
+<main id="main" class="stack"></main>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="data.js"></script>
+<script src="recipes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
